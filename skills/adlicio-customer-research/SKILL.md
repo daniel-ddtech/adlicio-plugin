@@ -90,7 +90,7 @@ Do not claim support for a platform that is not listed.
 
 ## Access and credits
 
-Full platform access requires Adlicio All Access. Other accounts may connect
+Full access needs a Starter, Growth or Scale plan (from $49 a month). Other accounts may connect
 but have limited tool access. `whoami` reports the connected account's access
 and research balance. Reading stored history costs 0. `scrape_url` costs 0 on
 direct sources such as YouTube, app stores, Steam and Shopify pages, and

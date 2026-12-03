@@ -9,8 +9,8 @@ tool for marketers and ad operators. It wires an agent to Adlicio's hosted MCP
 server and adds a skill that tells the agent how to use it.
 
 Adlicio gives agents real customer language. Scrape comments and reviews from
-Reddit, YouTube, Amazon, TikTok, Instagram, Trustpilot, app stores and 20+ other
-sources, search Reddit and YouTube, pull top-performing TikTok and Instagram
+30+ sources, including Reddit, YouTube, Amazon, TikTok, Instagram, Trustpilot and
+the app stores, search Reddit and YouTube, pull top-performing TikTok and Instagram
 videos with their hooks, find competitor ads from the Meta Ad Library, and build
 brand and voice-of-customer reports.
 
@@ -18,7 +18,7 @@ brand and voice-of-customer reports.
 
 | Component | Path | What it is |
 | --- | --- | --- |
-| MCP server | `mcp.json` (Agent Plugins), `.mcp.json` (host-specific manifests) | The hosted Adlicio server, about 40 tools |
+| MCP server | `mcp.json` (Agent Plugins), `.mcp.json` (host-specific manifests) | The hosted Adlicio server, more than 50 tools |
 | Skill | `skills/adlicio-get-started/SKILL.md` | First run: account, credits and a first task |
 | Skill | `skills/adlicio-customer-research/SKILL.md` | How to run a research pass and report it |
 | Skill | `skills/adlicio-ad-angles/SKILL.md` | Ad angles, hooks and scripts that quote real customers |
@@ -151,8 +151,8 @@ pages.
 
 ## Access and credits
 
-Connect with your own Adlicio account. Full platform access requires All Access;
-other accounts may connect but have limited tool access. Check `whoami` for the
+Connect with your own Adlicio account. Full access needs a Starter, Growth or Scale
+plan (from $49 a month). A free account can connect and try it. Check `whoami` for the
 connected account's access and research balance. The open-source plugin package
 is free; the hosted service has account and credit requirements.
 
@@ -175,6 +175,7 @@ extension and their existing access to the group.
 
 ## Related
 
+- Website: <https://tryadlicio.com/>
 - Setup and plans: <https://tryadlicio.com/mcp>
 - CLI and MCP docs: <https://github.com/daniel-ddtech/commentscraper-cli>
 - npm CLI: `npm install -g commentscraper`

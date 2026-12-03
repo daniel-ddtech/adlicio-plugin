@@ -11,7 +11,7 @@
     {
       "name": "adlicio",
       "displayName": "Adlicio",
-      "description": "Give the agent real customer language. Scrape comments and reviews from Reddit, YouTube, Amazon, TikTok, Instagram, Trustpilot, app stores and 20+ other sources, search Reddit and YouTube, pull top-performing TikTok and Instagram videos with their hooks, find competitor ads in the Meta Ad Library, and build brand and voice-of-customer reports. Remote MCP with OAuth, no API keys to paste.",
+      "description": "Give the agent real customer language. Scrape comments and reviews from Reddit, YouTube, Amazon, TikTok, Instagram, Trustpilot, app stores and 25+ more sources, search Reddit and YouTube, pull top-performing TikTok and Instagram videos with their hooks, find competitor ads in the Meta Ad Library, and build brand and voice-of-customer reports. Remote MCP with OAuth, no API keys to paste.",
       "category": "research",
       "tags": [
         "research",
@@ -26,7 +26,7 @@
         "email": "team@tryadlicio.com",
         "url": "https://tryadlicio.com"
       },
-      "homepage": "https://tryadlicio.com/mcp",
+      "homepage": "https://tryadlicio.com/",
       "repository": "https://github.com/daniel-ddtech/adlicio-plugin",
       "license": "MIT",
       "source": "./"
