@@ -52,7 +52,7 @@ skill. For competitor ads and funnels, use the `adlicio-competitor-ads` skill.
 | `scrape_url` | Extract comments or reviews from one supported URL |
 | `research_topic` | Full Reddit search, scrape, and ranking pass on a topic |
 | `search_reddit`, `search_youtube`, `search_blind`, `search_hackernews` | Find pages to scrape for a keyword |
-| `get_video_transcript` | The spoken words of one TikTok, Instagram or YouTube video |
+| `get_video_transcript` | The spoken words of one TikTok, Instagram, YouTube or LinkedIn video |
 | `find_scroll_stoppers`, `find_creators` | Top TikTok and Instagram videos with their hooks, and the creators behind them |
 | `find_competitor_brands`, `find_competitor_ads` | Brands advertising in a niche, and their Meta Ad Library ads |
 | `get_ad_transcript`, `inspect_landing_page`, `find_tv_ads` | A Meta video ad's script, a landing page's copy, public TV ad catalogs |
@@ -61,7 +61,7 @@ skill. For competitor ads and funnels, use the `adlicio-competitor-ads` skill.
 | `start_voc_report`, `get_voc_report` | Background voice-of-customer report from scrapes in history |
 | `create_brand`, `start_brand_research`, `get_brand_research` | Brand workspace and its background research |
 | `get_audience` | The audiences (curated source lists) the user built in Adlicio |
-| `start_deep_scrape`, `get_deep_scrape` | Every comment on one large YouTube video, as a background job |
+| `start_deep_scrape`, `get_deep_scrape` | A larger comment pull (thousands of comments) on one YouTube video, Reddit thread, Instagram post, TikTok video, Facebook post or X post, as a background job |
 | `add_tracked_source`, `list_tracked_sources` | Sources Adlicio checks on a schedule |
 | `create_radar`, `update_radar`, `check_radar`, `list_radar_posts`, `set_radar_post_status` | Watch subreddits for new posts from people the user can help |
 | `list_history`, `search_history`, `get_history_item` | Read past work without rescraping |
@@ -72,7 +72,7 @@ skill. For competitor ads and funnels, use the `adlicio-competitor-ads` skill.
 ## Supported sources for `scrape_url`
 
 Reviews: Amazon, Trustpilot, G2, Etsy, Walmart, eBay, Sephora, Ulta,
-AliExpress, TripAdvisor, Better Business Bureau, Google Maps, Reviews.io, and
+AliExpress, TripAdvisor, Better Business Bureau, Yelp, Google Maps, Reviews.io, and
 Shopify or other DTC product pages with Yotpo, Loox or Judge.me widgets.
 
 App stores: the Apple App Store, Google Play and Steam.
@@ -90,11 +90,14 @@ Do not claim support for a platform that is not listed.
 
 ## Access and credits
 
-Full access needs a Starter, Growth or Scale plan (from $49 a month). Other accounts may connect
-but have limited tool access. `whoami` reports the connected account's access
+Paid tools need a Starter, Growth or Scale plan (from $49 a month), and some
+need Growth or Scale. Other accounts may connect but have limited tool access.
+`whoami` reports the connected account's access
 and research balance. Reading stored history costs 0. `scrape_url` costs 0 on
-direct sources such as YouTube, app stores, Steam and Shopify pages, and
-usually 1 credit on paid collection sources; a full Google Maps pull costs 4.
+YouTube, the app stores, Steam, Shopify pages and Amazon reviews Adlicio
+already holds; 1 credit on Reddit, Trustpilot, G2, Instagram, TikTok and most
+other sources; 2 for a live Amazon pull (1 per 7 reviews, at least 2, when a
+backup source reads it); and 4 for a full Google Maps pull.
 Other research tools state their own cost. Read each tool's current
 description before metered work and keep usage within the user's request. If
 a call fails on access or credits, explain the result and do not retry in a

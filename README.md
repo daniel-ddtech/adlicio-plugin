@@ -1,105 +1,67 @@
-<p align="center">
-  <img src="assets/logo-400.png" width="96" alt="Adlicio" />
-</p>
+# Adlicio Comment & Review Scraper
 
-# Adlicio plugin
+Scrape the comments and reviews people post on Reddit, YouTube, TikTok,
+Instagram, Facebook, X, LinkedIn, Amazon, Trustpilot, G2, Google Maps, the app
+stores and forums, and get them back in Claude as quoted text, each with a link
+to where it was posted. Adlicio reads more than 30 platforms.
 
-Agent plugin for [Adlicio](https://tryadlicio.com), a customer-voice research
-tool for marketers and ad operators. It wires an agent to Adlicio's hosted MCP
-server and adds a skill that tells the agent how to use it.
+The same connection also:
 
-Adlicio gives agents real customer language. Scrape comments and reviews from
-30+ sources, including Reddit, YouTube, Amazon, TikTok, Instagram, Trustpilot and
-the app stores, search Reddit and YouTube, pull top-performing TikTok and Instagram
-videos with their hooks, find competitor ads from the Meta Ad Library, and build
-brand and voice-of-customer reports.
+- finds competitor ads in the Meta Ad Library, Google's Ads Transparency Center
+  and the LinkedIn Ad Library
+- gets the transcript of a YouTube, TikTok, Instagram or LinkedIn video
+- gets SEO data: keyword ideas, the live Google results for a search, and a
+  site's backlinks
 
-## What it ships
-
-| Component | Path | What it is |
-| --- | --- | --- |
-| MCP server | `mcp.json` (Agent Plugins), `.mcp.json` (host-specific manifests) | The hosted Adlicio server, more than 50 tools |
-| Skill | `skills/adlicio-get-started/SKILL.md` | First run: account, credits and a first task |
-| Skill | `skills/adlicio-customer-research/SKILL.md` | How to run a research pass and report it |
-| Skill | `skills/adlicio-ad-angles/SKILL.md` | Ad angles, hooks and scripts that quote real customers |
-| Skill | `skills/adlicio-competitor-ads/SKILL.md` | Competitor ads, scripts and landing pages from the Meta Ad Library |
-| Skill | `skills/adlicio-advertorial/SKILL.md` | Static image ads that send people to an article that sells, built from customer quotes and competitor advertorials |
-| Skill | `skills/adlicio-forum-answers/SKILL.md` | Forum threads that rank on Google for your questions, with honest draft answers |
-| Skill | `skills/adlicio-video-plan/SKILL.md` | For creators: what to film next, from what the audience asks, for one video or a week |
-| Skill | `skills/adlicio-repurpose-video/SKILL.md` | For creators: Shorts with timestamps, X posts and community posts from one video's transcript |
-| Skill | `skills/adlicio-viewer-questions/SKILL.md` | For creators: questions, reply drafts and spam to delete, from the comments under your own videos |
-
-The three creator skills read a channel profile from `references/channel-profile.md`. It ships blank; the skill fills it in from the creator's channel on the first run and shows it back to keep.
-
-## The MCP server
-
-```
-https://mcp.tryadlicio.com/mcp
-```
-
-Transport is streamable HTTP. Auth is OAuth 2.1 with dynamic client
-registration, so the host needs no API key and no environment variables. The
-first call opens a browser sign-in for the user's Adlicio account.
-
-## What this plugin runs, sends and fetches
-
-- **Runs:** nothing on your machine. The package is Markdown and JSON only: no
-  local executable, hooks, commands, agents or install scripts.
-- **Sends:** the tool arguments Claude passes (for example a keyword or a page
-  URL) to `https://mcp.tryadlicio.com/mcp`, with your Adlicio sign-in token.
-  It does not send your conversation.
-- **Sign-in:** a browser OAuth sign-in to your Adlicio account at
-  `tryadlicio.com`, with Google sign-in if you choose it.
-- **Fetches:** the results of each tool call from the Adlicio server. The
-  hosted service retrieves the public pages you ask for, and may use
-  collection providers to do so.
-- **Stores:** results go to your Adlicio history. Tools that create brands,
-  save scripts or evidence, track sources or start background reports change
-  your Adlicio workspace. No tool deletes data or posts to the sites it reads.
+This plugin connects Claude to [Adlicio](https://tryadlicio.com)'s hosted MCP
+server, which has 58 tools, and adds 9 skills that show Claude how to use them
+for common jobs.
 
 ## Install
 
-### Cursor and Grok Bot
+### Claude (claude.ai, the desktop app and Cowork)
 
-This package is prepared for marketplace review. It is not yet a published
-Cursor Marketplace listing. Once approved, search for **Adlicio** in the
-marketplace, add it, and complete Adlicio's browser authorization when prompted.
+1. Open [Customize > Plugins](https://claude.ai/customize/plugins), find
+   **Adlicio Comment & Review Scraper** and select **Add**. Plugins from the
+   directory show on Pro, Max, Ultra, Team and Enterprise plans.
+2. Open the plugin from [your plugins](https://claude.ai/customize/plugins/yours)
+   and connect **Adlicio** under **Connectors**. Sign in to your Adlicio
+   account in the window that opens. On Team and Enterprise plans, an Owner
+   adds the connector for the organization first, and each member then
+   connects their own Adlicio account.
+3. Describe the task in plain words, or type `/` and pick an Adlicio skill.
 
-For local testing in Cursor, clone this repository into
-`~/.cursor/plugins/local/adlicio`, reload Cursor, and check Customize for the
-`adlicio` MCP server and `adlicio-customer-research` skill. Local plugin imports
-must be allowed by your team. Grok Bot's in-app marketplace installation remains
-subject to review and availability.
+To add the plugin from this repository instead, select **Add > Add
+marketplace** on the plugins page, enter `daniel-ddtech/adlicio-plugin`, then
+add Adlicio from it.
 
-Try these prompts after connecting:
+### Claude Code
 
-- "Use Adlicio to check my account access and remaining research credits."
-- "Use Adlicio to find three Reddit discussions about choosing a CRM for a small business. Link each source."
-- "Use my existing Adlicio research history to summarize customer objections."
+A plugin you added on claude.ai loads in Claude Code the next time you start a
+session signed in to the same account. In a session that is already running,
+use `/reload-plugins`.
 
-The package includes a standard root `plugin.json` and `mcp.json`, plus a
-`.cursor-plugin/plugin.json` that explicitly references `.mcp.json`.
-
-### Claude (claude.ai, desktop, Cowork and Claude Code)
-
-Once the listing is live, add **Adlicio** from the Claude directory. On
-claude.ai and in Cowork, open the plugin's **Connectors** tab, connect Adlicio
-and sign in. Claude Code connects to the server when the plugin loads.
-
-To install from this repository in Claude Code:
+To install it from this repository:
 
 ```bash
 /plugin marketplace add daniel-ddtech/adlicio-plugin
 /plugin install adlicio@adlicio
 ```
 
-Any MCP client, without the plugin wrapper:
+Then run `/mcp`, select the Adlicio server and sign in. Skills run as
+`/adlicio:<skill-name>`, for example `/adlicio:adlicio-get-started`.
+
+The server alone, without the skills:
 
 ```bash
 claude mcp add --transport http adlicio https://mcp.tryadlicio.com/mcp
 ```
 
-Manual client config:
+### Other apps
+
+The server speaks streamable HTTP and signs you in with OAuth 2.1 and dynamic
+client registration, so there is no API key to paste. An app that supports
+remote MCP servers with OAuth can use this config:
 
 ```json
 {
@@ -112,77 +74,141 @@ Manual client config:
 }
 ```
 
-Per-host setup pages, including Cursor, Lovable, Bolt, Replit, v0 and Base44,
-are at <https://tryadlicio.com/mcp>.
+Steps for other apps, such as ChatGPT, Perplexity and Cursor, start at
+<https://tryadlicio.com/mcp>.
+
+## Try it
+
+- "Check my Adlicio plan and credits."
+- "Scrape the reviews on this Amazon listing and group the complaints, with a
+  link for each quote: <URL>"
+- "What do people on Reddit say about meal kit subscriptions? Quote them and
+  link each thread."
+- "Which Google and LinkedIn ads is hubspot.com running?"
+- "Get the transcript of this TikTok and list every claim it makes: <URL>"
+
+## Skills
+
+| Skill | What it does |
+| --- | --- |
+| `adlicio-get-started` | Checks your plan and credits, says what Adlicio can do, and suggests a first task |
+| `adlicio-customer-research` | Finds what customers say about a product, brand, competitor or problem, and reports the themes with verbatim quotes and links |
+| `adlicio-ad-angles` | Writes ad angles, hooks and scripts in which every line traces back to a customer quote |
+| `adlicio-competitor-ads` | Reads competitors' Meta ads, video ad scripts and landing pages, and finds the complaints their ads do not answer |
+| `adlicio-advertorial` | Plans a Meta advertorial funnel: static image ads and the article they link to, built from customer quotes and the advertorials competitors run |
+| `adlicio-forum-answers` | Finds forum threads that rank on Google for your questions and drafts honest answers that disclose your product |
+| `adlicio-video-plan` | For creators: what to film next, from what the audience asks on YouTube and Reddit, for one video or a week |
+| `adlicio-repurpose-video` | For creators: Shorts with timestamps, X posts and community posts from one video's transcript and comments |
+| `adlicio-viewer-questions` | For creators: the questions, requests and scam comments under your own videos, with reply drafts |
+
+The three creator skills read a channel profile, `references/channel-profile.md`
+in each skill's folder. It ships blank: on the first run the skill works out the
+profile from the creator's channel and shows it, so the creator can keep it.
 
 ## Tools
 
-The server's tool list can change. Claude shows the current list when you
-connect.
+The server has 58 tools. Claude shows the current list when you connect.
 
-Scraping and search: `scrape_url`, `search_reddit`, `search_youtube`,
-`search_blind`, `search_hackernews`, `research_topic`, `get_video_transcript`,
-`start_deep_scrape`, `get_deep_scrape`.
+- **Comments and reviews:** `scrape_url`, `research_topic`, `search_reddit`,
+  `search_youtube`, `search_blind`, `search_hackernews`, `find_forum_threads`,
+  `start_deep_scrape`, `get_deep_scrape`, `scrape_facebook_group`,
+  `get_extension_job`, `start_instagram_followers`, `get_instagram_followers`
+- **Ads, creators and video:** `find_competitor_ads`, `find_google_ads`,
+  `find_linkedin_ads`, `find_competitor_brands`, `find_tv_ads`,
+  `get_ad_transcript`, `get_video_transcript`, `find_scroll_stoppers`,
+  `find_creators`, `find_video_mentions`
+- **Competitors and SEO:** `research_competitor`, `inspect_landing_page`,
+  `check_claims`, `share_claim_check`, `get_keyword_ideas`,
+  `get_ranked_keywords`, `get_serp_results`, `get_backlinks`
+- **Products, people and places:** `find_products`, `find_early_products`,
+  `find_local_businesses`, `get_linkedin_profile`
+- **Travel prices:** `search_flights`, `search_car_rentals`, `search_stays`,
+  `compare_stay_prices`
+- **Brands and reports:** `create_brand`, `start_brand_research`,
+  `get_brand_research`, `start_voc_report`, `get_voc_report`, `get_audience`,
+  `save_script`, `save_evidence`
+- **Listening and Radar:** `add_tracked_source`, `list_tracked_sources`,
+  `create_radar`, `update_radar`, `check_radar`, `list_radar_posts`,
+  `set_radar_post_status`
+- **History and account:** `list_history`, `get_history_item`,
+  `search_history`, `whoami`
 
-Ad and creator research: `find_scroll_stoppers`, `find_creators`,
-`find_competitor_brands`, `find_competitor_ads`, `find_tv_ads`,
-`get_ad_transcript`, `inspect_landing_page`, `find_products`,
-`find_early_products`, `get_linkedin_profile`.
+`scrape_url` reads Amazon, Trustpilot, G2, Etsy, Walmart, eBay, Sephora, Ulta,
+AliExpress, TripAdvisor, Better Business Bureau, Yelp, Google Maps, Reviews.io,
+Shopify product pages with Yotpo, Loox or Judge.me reviews, the Apple App
+Store, Google Play, Steam, YouTube, TikTok, Instagram, public Facebook posts,
+public LinkedIn posts, X, Reddit threads and profiles, Hacker News, Product
+Hunt, Quora, Stack Exchange, Blind, forum threads (Discourse, XenForo,
+vBulletin, phpBB, Invision), Disqus comments and Notion pages.
 
-Reports: `start_brand_research`, `get_brand_research`, `start_voc_report`,
-`get_voc_report`, `get_audience`.
+## What this plugin runs, sends and fetches
 
-Listening and Radar: `add_tracked_source`, `list_tracked_sources`,
-`create_radar`, `update_radar`, `check_radar`, `list_radar_posts`,
-`set_radar_post_status`.
+- **Runs:** nothing on your machine. The package is Markdown, JSON and two PNG
+  images: no local executable, hooks, commands, agents or install scripts.
+  Claude reads `.claude-plugin/plugin.json`, `.mcp.json` and `skills/`. The
+  root `plugin.json` and `mcp.json` and the `.codex-plugin`, `.cursor-plugin`,
+  `.github/plugin` and `.grok-plugin` folders describe the same plugin for
+  other hosts, and `.claude-plugin/marketplace.json` lets claude.ai and Claude
+  Code add it from this repository.
+- **Sends:** the tool arguments Claude passes (for example a keyword, a page
+  URL, or the quotes `save_evidence` keeps) to `https://mcp.tryadlicio.com/mcp`,
+  with your Adlicio sign-in token. It does not send your conversation.
+- **Sign-in:** a browser OAuth sign-in to your Adlicio account at
+  `tryadlicio.com`, with Google sign-in if you choose it.
+- **Fetches:** the results of each tool call from the Adlicio server. The
+  hosted service retrieves the public pages you ask for, and may use
+  collection providers to do so. Results can include the names, usernames and
+  public profile details of the people who posted the text. Facebook group
+  collection runs through the Adlicio Chrome extension in your own browser,
+  with your own access to the group. Instagram follower exports run there too
+  when the extension is connected, and on Adlicio's servers otherwise.
+- **Stores:** results go to your Adlicio history. Tools that create brands,
+  save scripts or evidence, track sources, run Radars or start background jobs
+  change your Adlicio workspace. `share_claim_check` can make a public,
+  read-only page of one claim check, or switch it off. No tool deletes data or
+  posts to the sites it reads.
 
-Workspace and history: `create_brand`, `save_script`, `save_evidence`,
-`list_history`, `search_history`, `get_history_item`, `scrape_facebook_group`,
-`get_extension_job`, `whoami`.
+## What it costs
 
-`scrape_url` supports Amazon, Trustpilot, G2, Etsy, Walmart, eBay, Sephora,
-Ulta, AliExpress, TripAdvisor, Better Business Bureau, Google Maps, Reviews.io,
-Shopify and DTC product pages with Yotpo, Loox or Judge.me, the Apple App
-Store, Google Play, Steam, YouTube, TikTok, Instagram posts and reels, public
-Facebook posts, public LinkedIn posts, X posts, Reddit threads and profiles,
-Hacker News, Product Hunt, Quora, Stack Exchange, Blind, forum threads
-(Discourse, XenForo, vBulletin, phpBB, Invision), Disqus comments and Notion
-pages.
+The plugin is free (MIT license). The tools run on your Adlicio account and
+use research credits.
 
-## Access and credits
+| Plan | Price | Research credits a month | What it opens |
+| --- | --- | --- | --- |
+| Starter | $49 a month | 250 | The 30+ comment and review sources, the finder tools and YouTube search |
+| Growth | $99 a month | 600 | Adds the ad tools, hooks, creators, video transcripts beyond YouTube, landing page reads, SEO tools and travel prices |
+| Scale | $199 a month | 1,200, with 3 seats | Adds the top advertisers in a niche and TV ads |
 
-Connect with your own Adlicio account. Full access needs a Starter, Growth or Scale
-plan (from $49 a month). A free account can connect and try it. Check `whoami` for the
-connected account's access and research balance. The open-source plugin package
-is free; the hosted service has account and credit requirements.
+A free account gets a Reddit preview (3 Reddit comment pulls in total, 3 Reddit
+searches a day and 5 Instagram comment pulls a week) and one free run of most
+paid tools.
 
-`whoami` and reading stored history cost 0 research credits. `scrape_url`
-costs 0 on direct sources such as YouTube, app stores, Steam and Shopify pages
-and usually 1 credit on paid collection sources. Other research tools state
-their own cost. Read each tool's current
-description before starting metered work, and keep usage within the user's
-request. A plan or credit error must be reported rather than retried in a loop.
-Facebook group collection requires the user's configured Adlicio Chrome
-extension and their existing access to the group.
+Each tool states its price in its description, and every charged result shows
+the credits left. Some examples:
 
-## Privacy, terms, and support
+- **0 credits:** `whoami`, reading your history, `search_youtube`,
+  `search_hackernews`, and `scrape_url` on YouTube, the App Store, Google Play,
+  Steam and Hacker News
+- **1 credit:** `scrape_url` on Reddit, Trustpilot, G2, Instagram, TikTok,
+  Facebook, LinkedIn or X; each delivered `search_reddit` search; each
+  `find_competitor_ads` search; each delivered video transcript
+- **`research_topic`:** 1 credit per 5 Reddit threads delivered on paid plans
+- **Larger jobs:** `start_voc_report` 4 credits, `start_brand_research` 6,
+  `research_competitor` 10
 
-- [Privacy policy](https://tryadlicio.com/privacy)
-- [Service terms](https://tryadlicio.com/terms)
-- Support: team@tryadlicio.com
-- The MIT license applies to this plugin package. Use of the hosted Adlicio
-  service is governed by Adlicio's service terms.
+## Links
 
-## Related
-
-- Website: <https://tryadlicio.com/>
-- Setup and plans: <https://tryadlicio.com/mcp>
-- CLI and MCP docs: <https://github.com/daniel-ddtech/commentscraper-cli>
-- npm CLI: `npm install -g commentscraper`
+- Guide (connect, prompts, costs): <https://tryadlicio.com/mcp/guide>
+- Help: <https://tryadlicio.com/help> or team@tryadlicio.com
+- Privacy policy: <https://tryadlicio.com/privacy>
+- Terms: <https://tryadlicio.com/terms>
+- Website: <https://tryadlicio.com>
+- Setup for other apps: <https://tryadlicio.com/mcp>
+- CLI: <https://github.com/daniel-ddtech/commentscraper-cli> (npm package
+  `commentscraper`)
 - MCP Registry entry: `com.tryadlicio/adlicio`
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
-
-Contact: team@tryadlicio.com
+MIT for this plugin package. See [LICENSE](LICENSE). Use of the hosted Adlicio
+service is governed by Adlicio's [terms](https://tryadlicio.com/terms).

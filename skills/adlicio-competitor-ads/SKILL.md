@@ -39,9 +39,10 @@ Costs 1 research credit per search, not per ad.
 - `inspect_landing_page` reads where an ad sends people: headline, offer, form
   fields and calls to action. Costs 1 credit per page.
 - `find_scroll_stoppers` returns the top organic TikTok and Instagram videos
-  for the niche, with their hooks. Costs 3 credits per call.
-- `get_video_transcript` reads what is said in one TikTok, Instagram or
-  YouTube video. Costs 1 credit.
+  for the niche, with their hooks. Costs 1 credit per 2 videos delivered, at
+  most 3 per call.
+- `get_video_transcript` reads what is said in one TikTok, Instagram,
+  YouTube or LinkedIn video. Costs 1 credit.
 - `find_tv_ads` searches public TV ad catalogs. It does not show where or
   when an ad aired.
 

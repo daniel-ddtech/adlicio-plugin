@@ -24,7 +24,7 @@ Read `references/channel-profile.md`: how many Shorts, X posts and other posts p
    - When it isn't there and the user hasn't said why (a second channel, a scheduled or unlisted upload), ask before you spend a credit on it. Don't cut another creator's footage or write their research in this creator's voice. Offer a credited share post instead.
    - When the listing hits its hourly limit, the transcript's author field tells you whose video it is.
 2. **Comments first:** `scrape_url` on the video (free on YouTube) with `min_score: 0`, `max_comments: 200`. Look for the moments, claims and questions viewers react to, and timestamps they mention. If it answers "already scraped" and hands back a transcript instead of comments, call it again with `force: true`.
-3. **Then the transcript:** `get_video_transcript` (1 credit, Growth plan and up). YouTube transcripts come with timed cues.
+3. **Then the transcript:** `get_video_transcript` (1 credit; Starter plan and up for YouTube, Growth and up for TikTok, Instagram and LinkedIn). YouTube transcripts come with timed cues.
 4. If the transcript is unavailable or the plan doesn't allow it, ask the creator to paste it (on YouTube: the "Show transcript" button under the description) and continue from that. Never write the posts from the title or description alone.
 
 ## 3. Pick the clips

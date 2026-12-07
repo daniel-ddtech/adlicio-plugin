@@ -30,7 +30,7 @@ If the evidence is thin, run a customer-language pass first (the
 of competing products hold the strongest failed-solution language.
 
 When the user wants a finished report and the scrapes exist, `start_voc_report`
-(3 research credits) builds buyer voices, ranked angles, hooks and a word bank
+(4 research credits) builds buyer voices, ranked angles, hooks and a word bank
 in the background. Pass 1 to 30 scrape ids from `list_history` and a short
 `product_context`, then read it with `get_voc_report`.
 
