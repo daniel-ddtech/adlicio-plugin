@@ -1,8 +1,8 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "adlicio",
-  "version": "1.3.1",
-  "description": "Research customer pain points and buying language from Reddit, reviews, and social comments. Find competitor ads, analyze creative hooks, and reuse source-linked research in your Adlicio workspace. Connects through hosted MCP with OAuth.",
+  "version": "1.4.0",
+  "description": "Scrape comments and reviews from Reddit, YouTube, TikTok, Instagram, Amazon, Trustpilot and 30+ platforms as quoted text with links. Find competitor ads, get video transcripts and SEO keywords.",
   "author": {
     "name": "Adlicio",
     "email": "team@tryadlicio.com",

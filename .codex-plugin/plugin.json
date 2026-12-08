@@ -1,7 +1,7 @@
 {
   "name": "adlicio",
-  "version": "1.3.1",
-  "description": "Research customer pain points and buying language from Reddit, reviews, and social comments. Find competitor ads, analyze creative hooks, and reuse source-linked research in your Adlicio workspace. Connects through hosted MCP with OAuth.",
+  "version": "1.4.0",
+  "description": "Scrape comments and reviews from Reddit, YouTube, TikTok, Instagram, Amazon, Trustpilot and 30+ platforms as quoted text with links. Find competitor ads, get video transcripts and SEO keywords.",
   "author": {
     "name": "Adlicio",
     "email": "team@tryadlicio.com",
@@ -24,8 +24,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Adlicio",
-    "shortDescription": "Real customer language from Reddit, YouTube, TikTok, Amazon reviews and 25+ more sources.",
-    "longDescription": "Research customer pain points and buying language from Reddit, reviews, and social comments. Find competitor ads, analyze creative hooks, and reuse source-linked research in your Adlicio workspace. Connects through hosted MCP with OAuth.",
+    "shortDescription": "Real customer language from Reddit, YouTube, TikTok, Amazon reviews and 30+ platforms.",
+    "longDescription": "Scrape comments and reviews from Reddit, YouTube, TikTok, Instagram, Amazon, Trustpilot and 30+ platforms as quoted text with links. Find competitor ads, get video transcripts and SEO keywords. Connects through hosted MCP with OAuth.",
     "developerName": "Adlicio",
     "category": "research",
     "websiteURL": "https://tryadlicio.com/",
