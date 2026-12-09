@@ -207,6 +207,7 @@ the credits left. Some examples:
 - CLI: <https://github.com/daniel-ddtech/commentscraper-cli> (npm package
   `commentscraper`)
 - MCP Registry entry: `com.tryadlicio/adlicio`
+- Glama connector: <https://glama.ai/mcp/connectors/com.tryadlicio/adlicio>
 
 ## License
 
