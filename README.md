@@ -57,6 +57,19 @@ The server alone, without the skills:
 claude mcp add --transport http adlicio https://mcp.tryadlicio.com/mcp
 ```
 
+### Kimi (Kimi Code and Kimi Work)
+
+In **Kimi Code**, install directly from this repository and reload:
+
+```bash
+/plugins install https://github.com/daniel-ddtech/adlicio-plugin
+/reload
+```
+
+Then run `/mcp` (or ask Kimi to use Adlicio) and complete the Adlicio OAuth sign-in in your browser. Skills run as `/skill:adlicio:<skill-name>`, for example `/skill:adlicio:adlicio-get-started`.
+
+In **Kimi Work**, type `/` → **Plugin Builder** and import `https://github.com/daniel-ddtech/adlicio-plugin`, then install **Adlicio** from **Plugins → Personal**.
+
 ### Other apps
 
 The server speaks streamable HTTP and signs you in with OAuth 2.1 and dynamic
@@ -146,10 +159,10 @@ vBulletin, phpBB, Invision), Disqus comments and Notion pages.
 - **Runs:** nothing on your machine. The package is Markdown, JSON and two PNG
   images: no local executable, hooks, commands, agents or install scripts.
   Claude reads `.claude-plugin/plugin.json`, `.mcp.json` and `skills/`. The
-  root `plugin.json` and `mcp.json` and the `.codex-plugin`, `.cursor-plugin`,
-  `.github/plugin` and `.grok-plugin` folders describe the same plugin for
-  other hosts, and `.claude-plugin/marketplace.json` lets claude.ai and Claude
-  Code add it from this repository.
+  root `plugin.json`, `mcp.json` and `kimi.plugin.json` and the `.codex-plugin`,
+  `.cursor-plugin`, `.github/plugin` and `.grok-plugin` folders describe the
+  same plugin for other hosts, and `.claude-plugin/marketplace.json` lets
+  claude.ai and Claude Code add it from this repository.
 - **Sends:** the tool arguments Claude passes (for example a keyword, a page
   URL, or the quotes `save_evidence` keeps) to `https://mcp.tryadlicio.com/mcp`,
   with your Adlicio sign-in token. It does not send your conversation.
