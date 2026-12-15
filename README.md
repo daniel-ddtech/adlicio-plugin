@@ -16,15 +16,6 @@ This plugin connects Claude to Adlicio's hosted MCP server (58 tools) and adds
 9 skills that guide Claude through common marketing and content research
 workflows.
 
-## Getting started
-
-1. Add **Adlicio** from the Claude plugin directory.
-2. Open your installed plugins and connect **Adlicio** under **Connectors**,
-   then sign in to your Adlicio account in the browser window that opens. On
-   Team and Enterprise plans, an Owner enables the connector for the
-   organization first, and each member connects their own Adlicio account.
-3. Describe your task in plain language, or pick one of the Adlicio skills.
-
 ## Example prompts
 
 - "Check my Adlicio plan and remaining credits."
