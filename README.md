@@ -1,39 +1,32 @@
-# Adlicio Comment & Review Scraper
+# Adlicio (Official Claude Plugin & MCP Server)
 
-Scrape the comments and reviews people post on Reddit, YouTube, TikTok,
-Instagram, Facebook, X, LinkedIn, Amazon, Trustpilot, G2, Google Maps, the app
-stores and forums, and get them back in Claude as quoted text, each with a link
-to where it was posted. Adlicio reads more than 30 platforms.
+Voice-of-customer research, competitor ad intelligence, and creative brief workspace for Claude, Claude Code, Cowork, Cursor, Codex, Copilot, Kimi, and Grok.
+
+Collect public customer feedback and reviews from Reddit, YouTube, TikTok, Instagram, Facebook, X, LinkedIn, Amazon, Trustpilot, G2, Google Maps, the app stores, and forums as verbatim quotes with source links across 30+ platforms.
 
 The same connection also:
 
-- finds competitor ads in the Meta Ad Library, Google's Ads Transparency Center
-  and the LinkedIn Ad Library
-- gets the transcript of a YouTube, TikTok, Instagram or LinkedIn video
-- gets SEO data: keyword ideas, the live Google results for a search, and a
-  site's backlinks
+- inspects competitor ads in the Meta Ad Library, Google Ads Transparency Center, and LinkedIn Ad Library
+- pulls transcripts from YouTube, TikTok, Instagram, and LinkedIn videos
+- retrieves SEO keyword volumes, live SERP results, and domain backlinks
 
-This plugin connects Claude to [Adlicio](https://tryadlicio.com)'s hosted MCP
-server, which has 58 tools, and adds 9 skills that show Claude how to use them
-for common jobs.
+This plugin connects your AI assistant to [Adlicio](https://tryadlicio.com)'s hosted MCP server (58 tools) and adds 9 structured marketing and research skills.
+
+- **Official Claude Directory Plugin (1-click install):** [Install Adlicio in Claude](https://claude.ai/plugins/id/60be59b3-fd58-4997-9057-65212e6bab1d%40anthropic-plugin-directory?via=directory)
+- **Plugin overview & prompts:** <https://tryadlicio.com/claude-plugin>
+- **Hosted MCP endpoint:** `https://mcp.tryadlicio.com/mcp`
 
 ## Install
 
-### Claude (claude.ai, the desktop app and Cowork)
+### Claude (Claude.ai, Desktop, Cowork, and Claude Code)
 
-1. Open [Customize > Plugins](https://claude.ai/customize/plugins), find
-   **Adlicio Comment & Review Scraper** and select **Add**. Plugins from the
-   directory show on Pro, Max, Ultra, Team and Enterprise plans.
-2. Open the plugin from [your plugins](https://claude.ai/customize/plugins/yours)
-   and connect **Adlicio** under **Connectors**. Sign in to your Adlicio
-   account in the window that opens. On Team and Enterprise plans, an Owner
-   adds the connector for the organization first, and each member then
-   connects their own Adlicio account.
+1. Open the [official Adlicio plugin in the Claude Directory](https://claude.ai/plugins/id/60be59b3-fd58-4997-9057-65212e6bab1d%40anthropic-plugin-directory?via=directory) and select **Add** (installs the bundled `adlicio` MCP connector plus all 9 skills).
+2. Open the plugin from [your plugins](https://claude.ai/customize/plugins/yours) and connect **Adlicio** under **Connectors**. Sign in to your Adlicio account via OAuth in the window that opens. On Team and Enterprise plans, an Owner adds the connector for the organization first, and each member connects their own Adlicio account.
 3. Describe the task in plain words, or type `/` and pick an Adlicio skill.
 
-To add the plugin from this repository instead, select **Add > Add
-marketplace** on the plugins page, enter `daniel-ddtech/adlicio-plugin`, then
-add Adlicio from it.
+On Claude Free (custom connector): open the [prefilled Adlicio connector link](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Adlicio&connectorUrl=https%3A%2F%2Fmcp.tryadlicio.com%2Fmcp), click **Continue**, **Add**, and **Connect**.
+
+To add the plugin from this repository instead, select **Add > Add marketplace** on the plugins page, enter `daniel-ddtech/adlicio-plugin`, then add Adlicio from it.
 
 ### Claude Code
 
