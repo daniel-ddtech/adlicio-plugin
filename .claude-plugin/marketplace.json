@@ -10,16 +10,16 @@
   "plugins": [
     {
       "name": "adlicio",
-      "displayName": "Adlicio Comment & Review Scraper",
-      "description": "Scrape comments and reviews from Reddit, YouTube, TikTok, Instagram, Amazon, Trustpilot and 30+ platforms as quoted text with links. Find competitor ads, get video transcripts and SEO keywords.",
+      "displayName": "Adlicio",
+      "description": "Voice-of-customer research, competitor ad intelligence, and creative brief workspace for Claude. Turn public customer feedback and ad libraries into angles.",
       "category": "research",
       "tags": [
         "research",
         "marketing",
-        "scraping",
+        "voice-of-customer",
         "reviews",
-        "reddit",
-        "voice-of-customer"
+        "competitor-ads",
+        "creative-briefs"
       ],
       "author": {
         "name": "Adlicio",

@@ -1,15 +1,15 @@
 {
   "name": "adlicio",
-  "displayName": "Adlicio Comment & Review Scraper",
-  "version": "1.4.0",
-  "description": "Scrape comments and reviews from Reddit, YouTube, TikTok, Instagram, Amazon, Trustpilot and 30+ platforms as quoted text with links. Find competitor ads, get video transcripts and SEO keywords.",
+  "displayName": "Adlicio",
+  "version": "1.4.1",
+  "description": "Voice-of-customer research, competitor ad intelligence, and creative brief workspace for Claude. Turn public customer feedback and ad libraries into angles.",
   "author": {
     "name": "Adlicio",
     "email": "team@tryadlicio.com",
     "url": "https://tryadlicio.com"
   },
   "homepage": "https://tryadlicio.com/",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://tryadlicio.com/mcp/guide",
   "supportUrl": "https://tryadlicio.com/help",
   "privacyPolicyUrl": "https://tryadlicio.com/privacy",
@@ -21,9 +21,9 @@
     "customer voice",
     "voice of customer",
     "customer research",
-    "review scraping",
-    "reddit research",
-    "ad research"
+    "competitor ads",
+    "creative briefs",
+    "ad intelligence"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"

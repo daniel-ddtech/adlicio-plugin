@@ -1,17 +1,16 @@
-# Adlicio Comment & Review Scraper
+# Adlicio
 
-Scrape the comments and reviews people post on Reddit, YouTube, TikTok,
-Instagram, Facebook, X, LinkedIn, Amazon, Trustpilot, G2, Google Maps, the app
-stores and forums, and get them back in Claude as quoted text, each with a link
-to where it was posted. Adlicio reads more than 30 platforms.
+Adlicio connects your Adlicio marketing research workspace to Claude. Marketers,
+founders, and agencies use it to research customer language across 30+ public
+feedback channels, analyze public ad libraries, organize brand research, and
+turn verbatim quotes with source links into ad angles and creative briefs.
 
 The same connection also:
 
-- finds competitor ads in the Meta Ad Library, Google's Ads Transparency Center
+- inspects public ads in the Meta Ad Library, Google's Ads Transparency Center
   and the LinkedIn Ad Library
-- gets the transcript of a YouTube, TikTok, Instagram or LinkedIn video
-- gets SEO data: keyword ideas, the live Google results for a search, and a
-  site's backlinks
+- pulls video transcripts and landing page copy for creative teardowns
+- gets SEO data: keyword ideas, live search results, and backlinks
 
 This plugin connects Claude to [Adlicio](https://tryadlicio.com)'s hosted MCP
 server, which has 58 tools, and adds 9 skills that show Claude how to use them
@@ -22,7 +21,7 @@ for common jobs.
 ### Claude (claude.ai, the desktop app and Cowork)
 
 1. Open [Customize > Plugins](https://claude.ai/customize/plugins), find
-   **Adlicio Comment & Review Scraper** and select **Add**. Plugins from the
+   **Adlicio** and select **Add**. Plugins from the
    directory show on Pro, Max, Ultra, Team and Enterprise plans.
 2. Open the plugin from [your plugins](https://claude.ai/customize/plugins/yours)
    and connect **Adlicio** under **Connectors**. Sign in to your Adlicio
@@ -57,19 +56,6 @@ The server alone, without the skills:
 claude mcp add --transport http adlicio https://mcp.tryadlicio.com/mcp
 ```
 
-### Kimi (Kimi Code and Kimi Work)
-
-In **Kimi Code**, install directly from this repository and reload:
-
-```bash
-/plugins install https://github.com/daniel-ddtech/adlicio-plugin
-/reload
-```
-
-Then run `/mcp` (or ask Kimi to use Adlicio) and complete the Adlicio OAuth sign-in in your browser. Skills run as `/skill:adlicio:<skill-name>`, for example `/skill:adlicio:adlicio-get-started`.
-
-In **Kimi Work**, type `/` → **Plugin Builder** and import `https://github.com/daniel-ddtech/adlicio-plugin`, then install **Adlicio** from **Plugins → Personal**.
-
 ### Other apps
 
 The server speaks streamable HTTP and signs you in with OAuth 2.1 and dynamic
@@ -93,7 +79,7 @@ Steps for other apps, such as ChatGPT, Perplexity and Cursor, start at
 ## Try it
 
 - "Check my Adlicio plan and credits."
-- "Scrape the reviews on this Amazon listing and group the complaints, with a
+- "Analyze the reviews on this product page and group the complaints, with a
   link for each quote: <URL>"
 - "What do people on Reddit say about meal kit subscriptions? Quote them and
   link each thread."
@@ -156,12 +142,10 @@ vBulletin, phpBB, Invision), Disqus comments and Notion pages.
 
 ## What this plugin runs, sends and fetches
 
-- **Runs:** nothing on your machine. The package is Markdown, JSON and two PNG
-  images: no local executable, hooks, commands, agents or install scripts.
-  Claude reads `.claude-plugin/plugin.json`, `.mcp.json` and `skills/`. The
-  root `plugin.json`, `mcp.json` and `kimi.plugin.json` and the `.codex-plugin`,
-  `.cursor-plugin`, `.github/plugin` and `.grok-plugin` folders describe the
-  same plugin for other hosts, and `.claude-plugin/marketplace.json` lets
+- **Runs:** nothing on your machine. The package is Markdown, JSON and one PNG
+  icon: no local executable, hooks, commands, agents or install scripts.
+  Claude reads `.claude-plugin/plugin.json`, `.claude-plugin/icon.png`,
+  `.mcp.json` and `skills/`, and `.claude-plugin/marketplace.json` lets
   claude.ai and Claude Code add it from this repository.
 - **Sends:** the tool arguments Claude passes (for example a keyword, a page
   URL, or the quotes `save_evidence` keeps) to `https://mcp.tryadlicio.com/mcp`,
@@ -217,8 +201,6 @@ the credits left. Some examples:
 - Terms: <https://tryadlicio.com/terms>
 - Website: <https://tryadlicio.com>
 - Setup for other apps: <https://tryadlicio.com/mcp>
-- CLI: <https://github.com/daniel-ddtech/commentscraper-cli> (npm package
-  `commentscraper`)
 - MCP Registry entry: `com.tryadlicio/adlicio`
 - Glama connector: <https://glama.ai/mcp/connectors/com.tryadlicio/adlicio>
 
