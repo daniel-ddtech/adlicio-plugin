@@ -144,9 +144,9 @@ vBulletin, phpBB, Invision), Disqus comments and Notion pages.
 
 - **Runs:** nothing on your machine. The package is Markdown, JSON and one PNG
   icon: no local executable, hooks, commands, agents or install scripts.
-  Claude reads `.claude-plugin/plugin.json`, `.claude-plugin/icon.png`,
-  `.mcp.json` and `skills/`, and `.claude-plugin/marketplace.json` lets
-  claude.ai and Claude Code add it from this repository.
+  Claude reads `.claude-plugin/plugin.json`, `.mcp.json` and `skills/`, and
+  `.claude-plugin/marketplace.json` lets claude.ai and Claude Code add it from
+  this repository.
 - **Sends:** the tool arguments Claude passes (for example a keyword, a page
   URL, or the quotes `save_evidence` keeps) to `https://mcp.tryadlicio.com/mcp`,
   with your Adlicio sign-in token. It does not send your conversation.
