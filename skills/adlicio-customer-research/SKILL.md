@@ -3,12 +3,14 @@ name: adlicio-customer-research
 description: >-
   Find out what real customers say, with verbatim quotes and source links,
   using the Adlicio MCP tools. Use whenever the user asks what people on
-  Reddit, YouTube, TikTok, Amazon, review sites, app stores or forums say,
-  complain about, love, ask or object to about a product, brand, competitor,
-  niche or problem; for voice of customer research, pain points, objections and
-  review analysis; or when the user gives a review or discussion URL and wants
-  its comments. Use it instead of answering from memory. For ad hooks, angles
-  and scripts use adlicio-ad-angles; for competitor ads use
+  Reddit, YouTube, TikTok, Amazon, Trustpilot, G2, Shopify stores, Google Maps,
+  Yelp, Blind, Hacker News, Quora, app stores or forums say, complain about,
+  love, ask or object to about a product, brand, competitor, niche or problem;
+  for voice of customer (VOC) research, ICP research, pain points, objections
+  and review analysis; or when the user gives a review or discussion URL and
+  wants its comments, even if they don't mention Adlicio. Use it instead of
+  answering from memory. For ad hooks, angles, creative briefs and scripts use
+  adlicio-ad-angles; for competitor ads, teardowns and claim checks use
   adlicio-competitor-ads. Not for general web crawling or documentation search.
 ---
 
@@ -51,18 +53,21 @@ skill. For competitor ads and funnels, use the `adlicio-competitor-ads` skill.
 | --- | --- |
 | `scrape_url` | Extract comments or reviews from one supported URL |
 | `research_topic` | Full Reddit search, scrape, and ranking pass on a topic |
-| `search_reddit`, `search_youtube`, `search_blind`, `search_hackernews` | Find pages to scrape for a keyword |
-| `get_video_transcript` | The spoken words of one TikTok, Instagram, YouTube or LinkedIn video |
+| `search_reddit`, `search_youtube`, `search_blind`, `search_hackernews`, `find_forum_threads` | Find discussions and Google page-1 forum threads for a keyword |
+| `get_video_transcript`, `find_video_mentions` | The spoken words of TikTok, Instagram, YouTube or LinkedIn videos, and mentions inside video transcripts |
 | `find_scroll_stoppers`, `find_creators` | Top TikTok and Instagram videos with their hooks, and the creators behind them |
-| `find_competitor_brands`, `find_competitor_ads` | Brands advertising in a niche, and their Meta Ad Library ads |
+| `find_competitor_brands`, `find_competitor_ads`, `find_google_ads`, `find_linkedin_ads` | Brands advertising in a niche, and their Meta, Google, and LinkedIn ads |
+| `research_competitor`, `check_claims`, `share_claim_check` | Full competitor domain teardown, brand claim verification against reviews, and optional share page |
 | `get_ad_transcript`, `inspect_landing_page`, `find_tv_ads` | A Meta video ad's script, a landing page's copy, public TV ad catalogs |
-| `find_products`, `find_early_products` | Google Shopping listings in a niche |
+| `get_keyword_ideas`, `get_ranked_keywords`, `get_serp_results`, `get_backlinks` | SEO keyword volumes, domain rankings, live Google SERPs, and backlink profiles |
+| `find_products`, `find_early_products`, `find_local_businesses` | Google Shopping listings and Google Maps business lookups |
 | `get_linkedin_profile` | One public LinkedIn profile |
 | `start_voc_report`, `get_voc_report` | Background voice-of-customer report from scrapes in history |
 | `create_brand`, `start_brand_research`, `get_brand_research` | Brand workspace and its background research |
 | `get_audience` | The audiences (curated source lists) the user built in Adlicio |
 | `start_deep_scrape`, `get_deep_scrape` | A larger comment pull (thousands of comments) on one YouTube video, Reddit thread, Instagram post, TikTok video, Facebook post or X post, as a background job |
-| `add_tracked_source`, `list_tracked_sources` | Sources Adlicio checks on a schedule |
+| `start_instagram_followers`, `get_instagram_followers` | Background follower export for a public Instagram account |
+| `add_tracked_source`, `update_tracked_source`, `remove_tracked_source`, `list_tracked_sources` | Sources Adlicio checks on a schedule (add, pause/reschedule, remove, list) |
 | `create_radar`, `update_radar`, `check_radar`, `list_radar_posts`, `set_radar_post_status` | Watch subreddits for new posts from people the user can help |
 | `list_history`, `search_history`, `get_history_item` | Read past work without rescraping |
 | `save_evidence`, `save_script` | Keep quotes from the conversation, or an approved ad script |
@@ -73,7 +78,7 @@ skill. For competitor ads and funnels, use the `adlicio-competitor-ads` skill.
 
 Reviews: Amazon, Trustpilot, G2, Etsy, Walmart, eBay, Sephora, Ulta,
 AliExpress, TripAdvisor, Better Business Bureau, Yelp, Google Maps, Reviews.io, and
-Shopify or other DTC product pages with Yotpo, Loox or Judge.me widgets.
+Shopify or other DTC product pages with Yotpo, Loox, Judge.me or Okendo widgets.
 
 App stores: the Apple App Store, Google Play and Steam.
 

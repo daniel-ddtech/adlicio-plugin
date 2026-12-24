@@ -1,12 +1,14 @@
 ---
 name: adlicio-competitor-ads
 description: >-
-  Research competitors' paid ads and funnels from the public Meta Ad Library:
-  who advertises in a niche, which ads have run the longest, what the video
-  scripts and offers say, and where the ads send people. Use when the user asks
-  about competitor ads, the Meta or Facebook Ad Library, who is scaling in a
-  niche, which ad hooks work, or wants a teardown of a brand's ads and landing
-  pages.
+  Research competitors' paid ads, funnels, and claims across the Meta Ad
+  Library, Google Ads Transparency Center, LinkedIn Ad Library, and TV ad
+  catalogs: who advertises in a niche, which ads have run the longest, what the
+  video scripts and offers say, where ads send people, and whether claims hold
+  up against real reviews. Use whenever the user asks about competitor ads,
+  Meta/Facebook/Google/LinkedIn ads, who is scaling in a niche, winning ad
+  hooks, a competitor domain teardown, landing page audit, or checking a
+  brand's claims against its reviews, even if they don't mention Adlicio.
 ---
 
 # Competitor ad research
@@ -21,16 +23,24 @@ variants of the niche (for example "frozen shoulder", "shoulder pain relief",
 "stiff shoulder") and a country. It ranks up to 20 brands by their live ads in
 the niche. Costs 3 research credits per scan.
 
-## 2. Read one brand's ads
+## 2. Read one brand's ads (Meta, Google, LinkedIn)
 
-Call `find_competitor_ads` with the brand name or its domain. Useful options:
-
-- `sort_by: "days_running"` puts the longest-running ads first.
-- `min_days_running` (for example 30 or 90) keeps the ads that lasted.
-- `country` filters by country.
-- `keyword_only: true` searches ad text across all advertisers.
-
-Costs 1 research credit per search, not per ad.
+- **Meta Ad Library:** call `find_competitor_ads` with the brand name or its
+  domain (1 credit per search, not per ad). Useful options:
+  - `sort_by: "days_running"` puts the longest-running ads first.
+  - `min_days_running` (for example 30 or 90) keeps the ads that lasted.
+  - `country` filters by country.
+  - `keyword_only: true` searches ad text across all advertisers.
+- **Google Ads Transparency Center:** call `find_google_ads` with the brand's
+  domain and country for Search, Display, and YouTube ads (1 credit; free if no
+  ads are found).
+- **LinkedIn Ad Library:** call `find_linkedin_ads` with a B2B company's domain
+  for LinkedIn copy, headlines, CTAs, and formats (1 credit; free if no ads are
+  found).
+- **Full single-domain teardown:** when the user wants everything on one
+  competitor (offer, search traffic, keywords, Meta ads, Trustpilot reviews,
+  Reddit, and social) in one pass, call `research_competitor` (10 credits; say
+  the cost before calling).
 
 ## 3. Go deeper on the best ads
 
@@ -46,19 +56,25 @@ Costs 1 research credit per search, not per ad.
 - `find_tv_ads` searches public TV ad catalogs. It does not show where or
   when an ad aired.
 
-## 4. Add the customer side
+## 4. Add the customer side (or test claims directly)
 
 What customers complain about in a competitor's reviews shows the gaps that
 its ads do not answer. Use `scrape_url` on the competitor's Amazon listing or
 Trustpilot page (trustpilot.com/review/<domain>), or `research_topic` for the
 niche.
 
+When the user asks whether a brand's ads and landing page promises hold up
+against its own reviews, call `check_claims` (10 credits; say the cost first).
+Call `share_claim_check` only if the user asks for a public share link.
+
 ## 5. Keep watching, if asked
 
 `add_tracked_source` with kind `meta_ads` and target `COUNTRY:domain` (for
 example `US:example.com`) checks a competitor's live ad count every week and
 emails the owner when it jumps. The brand must exist first (`create_brand`).
-This changes the user's workspace, so ask first.
+Use `update_tracked_source` to pause or reschedule a source, and
+`remove_tracked_source` to delete one (cannot be undone). These change the
+user's workspace, so ask first.
 
 ## Report
 

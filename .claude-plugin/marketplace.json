@@ -11,7 +11,7 @@
     {
       "name": "adlicio",
       "displayName": "Adlicio",
-      "description": "Voice-of-customer research, competitor ad intelligence, and creative brief workspace for Claude. Turn public customer feedback and ad libraries into angles.",
+      "description": "Customer voice, competitor ads (Meta, Google, LinkedIn), SEO, and creative briefs for Claude. Analyze Reddit, Amazon, YouTube, and Trustpilot feedback into ad angles.",
       "category": "research",
       "tags": [
         "research",
@@ -19,7 +19,12 @@
         "voice-of-customer",
         "reviews",
         "competitor-ads",
-        "creative-briefs"
+        "creative-briefs",
+        "meta-ads",
+        "google-ads",
+        "reddit",
+        "amazon-reviews",
+        "seo"
       ],
       "author": {
         "name": "Adlicio",
