@@ -1,8 +1,8 @@
 {
   "name": "adlicio",
   "displayName": "Adlicio",
-  "version": "1.4.4",
-  "description": "Customer voice, competitor ads (Meta, Google, LinkedIn), SEO, and creative briefs for Claude. Analyze Reddit, Amazon, YouTube, and Trustpilot feedback into ad angles.",
+  "version": "1.4.5",
+  "description": "Voice-of-customer workspace, competitor ad intelligence, SEO research, and creative briefs for Claude. Turn public customer feedback and ad libraries into winning angles.",
   "author": {
     "name": "Adlicio",
     "email": "team@tryadlicio.com",
@@ -24,15 +24,13 @@
     "competitor ads",
     "creative briefs",
     "ad intelligence",
-    "meta ads",
-    "google ads",
-    "linkedin ads",
-    "reddit",
-    "amazon reviews",
-    "youtube",
+    "review analysis",
+    "ad copy",
+    "landing pages",
     "seo",
     "copywriting",
-    "marketing"
+    "marketing",
+    "brand research"
   ],
   "skills": "./skills/"
 }

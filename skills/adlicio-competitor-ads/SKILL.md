@@ -1,14 +1,14 @@
 ---
 name: adlicio-competitor-ads
 description: >-
-  Research competitors' paid ads, funnels, and claims across the Meta Ad
-  Library, Google Ads Transparency Center, LinkedIn Ad Library, and TV ad
-  catalogs: who advertises in a niche, which ads have run the longest, what the
-  video scripts and offers say, where ads send people, and whether claims hold
-  up against real reviews. Use whenever the user asks about competitor ads,
-  Meta/Facebook/Google/LinkedIn ads, who is scaling in a niche, winning ad
-  hooks, a competitor domain teardown, landing page audit, or checking a
-  brand's claims against its reviews, even if they don't mention Adlicio.
+  Research competitors' paid ads, landing pages, offers, and claims across
+  public ad libraries and TV ad catalogs: who advertises in a niche, which ads
+  have run the longest, what video scripts and offers say, where ads send
+  people, and whether brand claims hold up against real customer reviews. Use
+  whenever the user asks about competitor ads, public ad libraries, who is
+  scaling in a niche, winning ad hooks, a competitor domain teardown, a landing
+  page audit, or checking a brand's claims against its reviews, even if they
+  don't mention Adlicio.
 ---
 
 # Competitor ad research

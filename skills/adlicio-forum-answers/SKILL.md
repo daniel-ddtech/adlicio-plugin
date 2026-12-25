@@ -1,13 +1,13 @@
 ---
 name: adlicio-forum-answers
 description: >-
-  Find the forum threads people land on from Google or AI answers (Reddit,
-  Quora, Facebook groups, LinkedIn, Stack Exchange and community forums), check
-  which still take replies, and draft honest answers that disclose the product.
-  Use whenever the user wants to answer questions on forums, Quora or Reddit
-  about their topic, find threads that rank on Google or get cited in Google AI
-  Overviews, ChatGPT or Perplexity (AEO/GEO), or earn organic traffic from
-  helpful forum replies, even if they don't mention Adlicio.
+  Find the forum threads people land on from Google or AI search answers
+  (Reddit, Quora, Facebook groups, LinkedIn, Stack Exchange and community
+  forums), check which still take replies, and draft honest answers that
+  disclose the product. Use whenever the user wants to answer questions on
+  forums, Quora or Reddit about their topic, find threads that rank on Google
+  or get cited in AI answers (AEO/GEO), or earn organic traffic from helpful
+  forum replies, even if they don't mention Adlicio.
 ---
 
 # Forum answers

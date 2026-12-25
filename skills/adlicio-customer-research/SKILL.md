@@ -3,15 +3,15 @@ name: adlicio-customer-research
 description: >-
   Find out what real customers say, with verbatim quotes and source links,
   using the Adlicio MCP tools. Use whenever the user asks what people on
-  Reddit, YouTube, TikTok, Amazon, Trustpilot, G2, Shopify stores, Google Maps,
-  Yelp, Blind, Hacker News, Quora, app stores or forums say, complain about,
-  love, ask or object to about a product, brand, competitor, niche or problem;
-  for voice of customer (VOC) research, ICP research, pain points, objections
-  and review analysis; or when the user gives a review or discussion URL and
-  wants its comments, even if they don't mention Adlicio. Use it instead of
-  answering from memory. For ad hooks, angles, creative briefs and scripts use
-  adlicio-ad-angles; for competitor ads, teardowns and claim checks use
-  adlicio-competitor-ads. Not for general web crawling or documentation search.
+  Reddit, YouTube, TikTok, Amazon, review sites, app stores or forums say,
+  complain about, love, ask or object to about a product, brand, competitor,
+  niche or problem; for voice of customer (VOC) research, ICP research, pain
+  points, objections and review analysis; or when the user gives a review or
+  discussion URL and wants its comments, even if they don't mention Adlicio.
+  Use it instead of answering from memory. For ad hooks, angles, creative
+  briefs and scripts use adlicio-ad-angles; for competitor ads, teardowns and
+  claim checks use adlicio-competitor-ads. Not for general web crawling or
+  documentation search.
 ---
 
 # Adlicio customer research
