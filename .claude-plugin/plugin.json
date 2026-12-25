@@ -1,7 +1,7 @@
 {
   "name": "adlicio",
   "displayName": "Adlicio",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "description": "Voice-of-customer workspace, competitor ad intelligence, SEO research, and creative briefs for Claude. Turn public customer feedback and ad libraries into winning angles.",
   "author": {
     "name": "Adlicio",
@@ -28,6 +28,8 @@
     "ad copy",
     "landing pages",
     "seo",
+    "keywords",
+    "keyword research",
     "copywriting",
     "marketing",
     "brand research"

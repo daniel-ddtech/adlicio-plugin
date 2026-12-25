@@ -59,7 +59,7 @@ skill. For competitor ads and funnels, use the `adlicio-competitor-ads` skill.
 | `find_competitor_brands`, `find_competitor_ads`, `find_google_ads`, `find_linkedin_ads` | Brands advertising in a niche, and their Meta, Google, and LinkedIn ads |
 | `research_competitor`, `check_claims`, `share_claim_check` | Full competitor domain teardown, brand claim verification against reviews, and optional share page |
 | `get_ad_transcript`, `inspect_landing_page`, `find_tv_ads` | A Meta video ad's script, a landing page's copy, public TV ad catalogs |
-| `get_keyword_ideas`, `get_ranked_keywords`, `get_serp_results`, `get_backlinks` | SEO keyword volumes, domain rankings, live Google SERPs, and backlink profiles |
+| `get_keyword_ideas`, `get_ranked_keywords`, `get_paid_keywords`, `get_serp_results`, `get_backlinks` | SEO keyword volumes, organic rankings, paid Google Ads keywords, live Google SERPs, and backlink profiles |
 | `find_products`, `find_early_products`, `find_local_businesses` | Google Shopping listings and Google Maps business lookups |
 | `get_linkedin_profile` | One public LinkedIn profile |
 | `start_voc_report`, `get_voc_report` | Background voice-of-customer report from scrapes in history |

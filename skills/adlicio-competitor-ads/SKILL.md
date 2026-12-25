@@ -33,7 +33,8 @@ the niche. Costs 3 research credits per scan.
   - `keyword_only: true` searches ad text across all advertisers.
 - **Google Ads Transparency Center:** call `find_google_ads` with the brand's
   domain and country for Search, Display, and YouTube ads (1 credit; free if no
-  ads are found).
+  ads are found). To see which search keywords a domain's Google ads appeared
+  on, call `get_paid_keywords` (2 credits per domain and country per UTC day).
 - **LinkedIn Ad Library:** call `find_linkedin_ads` with a B2B company's domain
   for LinkedIn copy, headlines, CTAs, and formats (1 credit; free if no ads are
   found).

@@ -34,8 +34,9 @@ pages and positioning.
    - **Full competitor teardown or claim check:** `research_competitor` on a
      domain, or `check_claims` to test a brand's ad and page claims against its
      own reviews.
-   - **SEO and search demand:** `get_keyword_ideas`, `get_ranked_keywords`, or
-     `get_serp_results`.
+   - **SEO and paid keywords:** `get_keyword_ideas` (search volume and
+     difficulty), `get_ranked_keywords` (organic rankings), `get_paid_keywords`
+     (paid search ad keywords), or `get_serp_results`.
    - **Work the user already did:** `list_history` and `search_history`, which
      cost 0 credits.
 

@@ -10,10 +10,10 @@ The same connection also:
 - inspects public ads in the Meta Ad Library, Google's Ads Transparency Center,
   and the LinkedIn Ad Library
 - pulls video transcripts and landing page copy for creative teardowns
-- gets SEO data: keyword ideas, live search results, and backlinks
+- gets SEO and paid keyword data: keyword ideas, organic rankings, paid search keywords, live search results, and backlinks
 
-This plugin connects Claude to Adlicio's hosted MCP server (60 tools) and adds
-9 skills that guide Claude through common marketing and content research
+This plugin connects Claude to Adlicio's hosted MCP server and adds 10 skills
+that guide Claude through common marketing, keyword, and content research
 workflows.
 
 ## Example prompts
@@ -33,7 +33,8 @@ workflows.
 | `adlicio-get-started` | Checks your plan and credits, explains what Adlicio can do, and suggests a first task |
 | `adlicio-customer-research` | Finds what customers say about a product, brand, competitor, or problem, and reports themes with verbatim quotes and source links |
 | `adlicio-ad-angles` | Writes ad angles, opening lines, and scripts where every line traces back to a customer quote |
-| `adlicio-competitor-ads` | Reviews competitors' Meta, Google, and LinkedIn ads, video ad scripts, landing pages, full domain teardowns, and claim checks against real reviews |
+| `adlicio-competitor-ads` | Reviews competitors' Meta, Google, and LinkedIn ads, paid search keywords, video ad scripts, landing pages, full domain teardowns, and claim checks against real reviews |
+| `adlicio-seo-keywords` | Researches keyword ideas, monthly search volume, keyword difficulty, organic domain rankings, paid search keywords, live SERPs, and backlinks |
 | `adlicio-advertorial` | Plans a Meta advertorial funnel: static image ads and the linked article, grounded in customer quotes and competitor examples |
 | `adlicio-forum-answers` | Finds forum threads ranking on Google for your questions and drafts transparent answers |
 | `adlicio-video-plan` | For creators: what to film next, based on audience questions on YouTube and Reddit |
@@ -60,7 +61,8 @@ when connected:
   `find_creators`, `find_video_mentions`
 - **Competitors and SEO:** `research_competitor`, `inspect_landing_page`,
   `check_claims`, `share_claim_check`, `get_keyword_ideas`,
-  `get_ranked_keywords`, `get_serp_results`, `get_backlinks`
+  `get_ranked_keywords`, `get_paid_keywords`, `get_serp_results`,
+  `get_backlinks`
 - **Products, people, and places:** `find_products`, `find_early_products`,
   `find_local_businesses`, `get_linkedin_profile`
 - **Travel prices:** `search_flights`, `search_car_rentals`, `search_stays`,
