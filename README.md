@@ -8,9 +8,9 @@ The same connection also:
 
 - inspects competitor ads in the Meta Ad Library, Google Ads Transparency Center, and LinkedIn Ad Library
 - pulls transcripts from YouTube, TikTok, Instagram, and LinkedIn videos
-- retrieves SEO keyword volumes, live SERP results, and domain backlinks
+- retrieves SEO keyword volumes, organic rankings, paid search keywords, live SERP results, and domain backlinks
 
-This plugin connects your AI assistant to [Adlicio](https://tryadlicio.com)'s hosted MCP server (58 tools) and adds 9 structured marketing and research skills.
+This plugin connects your AI assistant to [Adlicio](https://tryadlicio.com)'s hosted MCP server and adds 10 structured marketing, keyword, and research skills.
 
 - **Official Claude Directory Plugin (1-click install):** [Install Adlicio in Claude](https://claude.ai/plugins/id/60be59b3-fd58-4997-9057-65212e6bab1d%40anthropic-plugin-directory?via=directory)
 - **Plugin overview & prompts:** <https://tryadlicio.com/claude-plugin>
@@ -20,7 +20,7 @@ This plugin connects your AI assistant to [Adlicio](https://tryadlicio.com)'s ho
 
 ### Claude (Claude.ai, Desktop, Cowork, and Claude Code)
 
-1. Open the [official Adlicio plugin in the Claude Directory](https://claude.ai/plugins/id/60be59b3-fd58-4997-9057-65212e6bab1d%40anthropic-plugin-directory?via=directory) and select **Add** (installs the bundled `adlicio` MCP connector plus all 9 skills).
+1. Open the [official Adlicio plugin in the Claude Directory](https://claude.ai/plugins/id/60be59b3-fd58-4997-9057-65212e6bab1d%40anthropic-plugin-directory?via=directory) and select **Add** (installs the bundled `adlicio` MCP connector plus all 10 skills).
 2. Open the plugin from [your plugins](https://claude.ai/customize/plugins/yours) and connect **Adlicio** under **Connectors**. Sign in to your Adlicio account via OAuth in the window that opens. On Team and Enterprise plans, an Owner adds the connector for the organization first, and each member connects their own Adlicio account.
 3. Describe the task in plain words, or type `/` and pick an Adlicio skill.
 
@@ -100,7 +100,8 @@ Steps for other apps, such as ChatGPT, Perplexity and Cursor, start at
 | `adlicio-get-started` | Checks your plan and credits, says what Adlicio can do, and suggests a first task |
 | `adlicio-customer-research` | Finds what customers say about a product, brand, competitor or problem, and reports the themes with verbatim quotes and links |
 | `adlicio-ad-angles` | Writes ad angles, hooks and scripts in which every line traces back to a customer quote |
-| `adlicio-competitor-ads` | Reads competitors' Meta ads, video ad scripts and landing pages, and finds the complaints their ads do not answer |
+| `adlicio-competitor-ads` | Reads competitors' Meta, Google, and LinkedIn ads, paid search keywords, video ad scripts, landing pages, domain teardowns, and claim checks |
+| `adlicio-seo-keywords` | Researches keyword ideas, monthly search volume, keyword difficulty, organic domain rankings, paid search keywords, live SERPs, and backlinks |
 | `adlicio-advertorial` | Plans a Meta advertorial funnel: static image ads and the article they link to, built from customer quotes and the advertorials competitors run |
 | `adlicio-forum-answers` | Finds forum threads that rank on Google for your questions and drafts honest answers that disclose your product |
 | `adlicio-video-plan` | For creators: what to film next, from what the audience asks on YouTube and Reddit, for one video or a week |
@@ -113,7 +114,7 @@ profile from the creator's channel and shows it, so the creator can keep it.
 
 ## Tools
 
-The server has 58 tools. Claude shows the current list when you connect.
+The server exposes Adlicio's full MCP tool catalog. Claude shows the current list when you connect.
 
 - **Comments and reviews:** `scrape_url`, `research_topic`, `search_reddit`,
   `search_youtube`, `search_blind`, `search_hackernews`, `find_forum_threads`,
@@ -125,7 +126,8 @@ The server has 58 tools. Claude shows the current list when you connect.
   `find_creators`, `find_video_mentions`
 - **Competitors and SEO:** `research_competitor`, `inspect_landing_page`,
   `check_claims`, `share_claim_check`, `get_keyword_ideas`,
-  `get_ranked_keywords`, `get_serp_results`, `get_backlinks`
+  `get_ranked_keywords`, `get_paid_keywords`, `get_serp_results`,
+  `get_backlinks`
 - **Products, people and places:** `find_products`, `find_early_products`,
   `find_local_businesses`, `get_linkedin_profile`
 - **Travel prices:** `search_flights`, `search_car_rentals`, `search_stays`,
@@ -133,7 +135,8 @@ The server has 58 tools. Claude shows the current list when you connect.
 - **Brands and reports:** `create_brand`, `start_brand_research`,
   `get_brand_research`, `start_voc_report`, `get_voc_report`, `get_audience`,
   `save_script`, `save_evidence`
-- **Listening and Radar:** `add_tracked_source`, `list_tracked_sources`,
+- **Listening and Radar:** `add_tracked_source`, `update_tracked_source`,
+  `remove_tracked_source`, `list_tracked_sources`,
   `create_radar`, `update_radar`, `check_radar`, `list_radar_posts`,
   `set_radar_post_status`
 - **History and account:** `list_history`, `get_history_item`,

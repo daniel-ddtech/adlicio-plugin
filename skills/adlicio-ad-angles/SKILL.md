@@ -1,11 +1,13 @@
 ---
 name: adlicio-ad-angles
 description: >-
-  Write ad hooks, ad angles, ad copy, UGC or video ad scripts, landing page
-  copy or positioning from what real customers say, with verbatim quotes and
-  source links. Use whenever the deliverable is hooks, angles, copy or a
-  script, including when the customer research is not done yet: this skill
-  starts with the research step and then writes the copy.
+  Write ad hooks, ad angles, creative briefs, paid-social and video ad copy,
+  UGC or video ad scripts, landing page headlines, objection-handling copy or
+  positioning from what real customers say, with verbatim quotes and source
+  links. Use whenever the deliverable is hooks, angles, a creative brief, ad
+  copy, landing page copy or a script, including when the customer research is
+  not done yet (this skill starts with the research step and then writes the
+  copy), even if the user doesn't mention Adlicio.
 ---
 
 # Ad angles from customer language

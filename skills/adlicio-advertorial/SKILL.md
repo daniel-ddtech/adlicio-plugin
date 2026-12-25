@@ -1,12 +1,13 @@
 ---
 name: adlicio-advertorial
 description: >-
-  Plan and write an advertorial funnel for Meta ads: static image ads whose
-  only job is the click, sending people to a short article that does the
-  selling. Built from real customer language and from the advertorials
-  competitors already run. Use when the user asks for an advertorial, a
-  pre-sell or bridge page, an article or listicle landing page, news-style,
-  selfie or X-post style image ads, or static ads that link to an article.
+  Plan and write an advertorial or native ad funnel for paid social: static
+  image ads whose only job is the click, sending people to a short editorial
+  article that does the selling. Built from real customer language and from the
+  advertorials competitors already run. Use whenever the user asks for an
+  advertorial, a pre-sell or bridge page, an editorial, article or listicle
+  landing page, news-style, selfie or social-post style image ads, or static
+  ads that link to an article, even if they don't mention Adlicio.
 ---
 
 # Advertorial funnel

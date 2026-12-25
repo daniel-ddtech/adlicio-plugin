@@ -1,7 +1,7 @@
 {
   "name": "adlicio",
   "displayName": "Adlicio Comment & Review Scraper",
-  "version": "1.4.0",
+  "version": "1.4.6",
   "description": "Scrape comments and reviews from Reddit, YouTube, TikTok, Instagram, Amazon, Trustpilot and 30+ platforms as quoted text with links. Find competitor ads, get video transcripts and SEO keywords.",
   "author": {
     "name": "Adlicio",
@@ -23,7 +23,10 @@
     "customer research",
     "review scraping",
     "reddit research",
-    "ad research"
+    "ad research",
+    "seo",
+    "keywords",
+    "keyword research"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"
