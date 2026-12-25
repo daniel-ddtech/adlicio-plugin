@@ -20,7 +20,7 @@ Adlicio collects the words real customers use, then turns them into evidence for
 positioning, ad copy, and product decisions. Return findings with sources, not a
 raw data dump.
 
-The MCP server is `https://mcp.tryadlicio.com/mcp`. It speaks streamable HTTP and
+The bundled Adlicio MCP connector speaks streamable HTTP and
 authenticates with OAuth 2.1 and dynamic client registration, so there is no API
 key to paste. The first call opens a browser sign-in for the user's Adlicio
 account.
@@ -77,8 +77,8 @@ skill. For competitor ads and funnels, use the `adlicio-competitor-ads` skill.
 ## Supported sources for `scrape_url`
 
 Reviews: Amazon, Trustpilot, G2, Etsy, Walmart, eBay, Sephora, Ulta,
-AliExpress, TripAdvisor, Better Business Bureau, Yelp, Google Maps, Reviews.io, and
-Shopify or other DTC product pages with Yotpo, Loox, Judge.me or Okendo widgets.
+AliExpress, TripAdvisor, Better Business Bureau, Yelp, Google Maps, ReviewsIO, and
+Shopify or other DTC product pages with Yotpo, Loox, JudgeMe or Okendo widgets.
 
 App stores: the Apple App Store, Google Play and Steam.
 

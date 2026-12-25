@@ -37,17 +37,15 @@ Read `references/channel-profile.md`: how many Shorts, X posts and other posts p
 - Skip a moment whose claim breaks the profile's claim rules. If the video itself says something risky (promised results, careless leverage, a missing risk line), flag it at the end instead of clipping it.
 - Never end a clip on a personal buy or sell call or a price target. When a clip uses a statistic, its caveat stays inside the same clip.
 
-For each clip:
+For each clip, include:
 
-```
-**Clip 1: <working title>** · <start mm:ss> to <end mm:ss> (<seconds> s)
-- On-screen hook text (first frame, up to 8 words, from the video's words): <...>
-- What happens: <one or two lines>
-- Cut inside: <filler, tangents, "as I said earlier", with timestamps>
-- Last line: <the line it ends on, closing the loop the hook opened>
-- Short title / caption: <with the search phrase people type>
-- Link: <where it goes, see below>
-```
+> **Clip 1: working title** · start mm:ss to end mm:ss (seconds s)
+> - On-screen hook text (first frame, up to 8 words, from the video's words)
+> - What happens (one or two lines)
+> - Cut inside (filler, tangents, "as I said earlier", with timestamps)
+> - Last line (the line it ends on, closing the loop the hook opened)
+> - Short title / caption (with the search phrase people type)
+> - Link (where it goes, see below)
 
 Use the transcript's cue times, to the second, and work out the length after cuts with arithmetic, not by eye. When the transcript has no times, say the timestamps are approximate and quote the first and last words of the clip so the editor can find it. You only have the words, not the picture: say so once, so the editor checks what's on screen in each clip.
 
@@ -70,7 +68,7 @@ Links in Shorts, Reels and TikTok captions aren't clickable. On YouTube Shorts, 
 
 ## 6. Output
 
-Put every post's text in its own code block so the creator can copy it in one tap. The deliverables come first; everything else stays short. Order:
+Put every post's text in its own clearly separated copy block so the creator can copy it in one tap. The deliverables come first; everything else stays short. Order:
 
 1. **Clips**: a short table (clip, start to end, length, hook text), then the detail blocks.
 2. **X posts**.

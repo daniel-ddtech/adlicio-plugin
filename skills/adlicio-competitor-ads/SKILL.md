@@ -61,7 +61,7 @@ the niche. Costs 3 research credits per scan.
 
 What customers complain about in a competitor's reviews shows the gaps that
 its ads do not answer. Use `scrape_url` on the competitor's Amazon listing or
-Trustpilot page (trustpilot.com/review/<domain>), or `research_topic` for the
+Trustpilot review page for the brand's domain, or `research_topic` for the
 niche.
 
 When the user asks whether a brand's ads and landing page promises hold up
@@ -70,9 +70,9 @@ Call `share_claim_check` only if the user asks for a public share link.
 
 ## 5. Keep watching, if asked
 
-`add_tracked_source` with kind `meta_ads` and target `COUNTRY:domain` (for
-example `US:example.com`) checks a competitor's live ad count every week and
-emails the owner when it jumps. The brand must exist first (`create_brand`).
+`add_tracked_source` with kind `meta_ads` and target `COUNTRY:domain` (two-letter
+country code, colon, and bare domain) checks a competitor's live ad count every
+week and emails the owner when it jumps. The brand must exist first (`create_brand`).
 Use `update_tracked_source` to pause or reschedule a source, and
 `remove_tracked_source` to delete one (cannot be undone). These change the
 user's workspace, so ask first.
