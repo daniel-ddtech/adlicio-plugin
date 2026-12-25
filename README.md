@@ -23,7 +23,7 @@ workflows.
   link for each quote."
 - "What do people on Reddit say about meal kit subscriptions? Quote them and
   link each thread."
-- "Which Google and LinkedIn ads is hubspot.com running?"
+- "Which Google and LinkedIn ads is HubSpot running?"
 - "Get the transcript of this video and list every claim it makes."
 
 ## Skills
@@ -47,7 +47,7 @@ profile from the creator's channel so you can review and keep it.
 
 ## Tools
 
-The hosted MCP server provides 60 tools; Claude displays the current catalog
+The hosted MCP server provides over 60 tools; Claude displays the current catalog
 when connected:
 
 - **Customer feedback and reviews:** `scrape_url`, `research_topic`,
@@ -111,6 +111,6 @@ charged result shows your remaining balance.
 ## Support and license
 
 - Support: team@tryadlicio.com
-- License: MIT for this plugin package (see [LICENSE](LICENSE)). Use of the
+- License: MIT for this plugin package (see the LICENSE file). Use of the
   hosted Adlicio service is governed by Adlicio's terms of service and privacy
   policy listed in this plugin's metadata.

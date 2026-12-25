@@ -68,7 +68,7 @@ domain: a domain search returns only ads that link to that domain, and
 advertorials often sit on another domain.
 
 Skip ads whose `landingUrl` is a product page (`/products/`), a checkout, a
-lead form (`fb.me`) or a social profile. Do not judge the rest by the URL:
+lead form or a social profile. Do not judge the rest by the URL:
 Shopify sales pages and quizzes also use paths such as `/pages/` and `/lp/`.
 
 Call `inspect_landing_page` (1 credit per page) on up to 5 of the

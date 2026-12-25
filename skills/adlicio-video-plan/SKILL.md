@@ -54,29 +54,18 @@ For a week, mix the formats the profile asks for (news days and search or tutori
 
 ## 5. Write each brief
 
-Use this block for every video. Keep it to one screen.
+Use this structure for every video. Keep it to one screen.
 
-```
-### <Day, date>: <working topic>
-
-**Working topic:** the question this video answers, in one or two sentences.
-**Why now:** the evidence, with links: how many people asked, a recent video's views against its channel size, or the event and its date.
-**Title options:**
-1. <search title: the phrase people type, first>
-2. <curiosity or misconception title>
-3. <plain title>
-**Opening (first 30 seconds):**
-- <line that matches the title, built on a real comment (quote + link) or the news>
-- <why it matters, with one number>
-- <what they'll get: 3 or 4 things>
-**Talking points:**
-- <point>: <fact or number, with source> <(what to show on screen)>
-- ... 4 to 7 points, including one honest caveat and one question to ask viewers
-**Thumbnail:** "<2 to 4 words>" · <expression or gesture, and where the eyes look> · <the prop: chart, the thing being judged, a circled real comment>
-**Call to action:** <what the end asks for, and where the link goes>
-**Tracked link:** <from the profile's pattern, if it has one>
-**Check before recording:** <facts that move (prices, odds), claims that need proof, anything the claim rules flag>
-```
+> **Day, date: working topic**
+> - **Working topic:** the question this video answers, in one or two sentences.
+> - **Why now:** the evidence, with links: how many people asked, a recent video's views against its channel size, or the event and its date.
+> - **Title options:** (1) search title (the phrase people type, first), (2) curiosity or misconception title, (3) plain title.
+> - **Opening (first 30 seconds):** line matching the title built on a real comment (quote + link) or the news; why it matters with one number; 3 or 4 things they will get.
+> - **Talking points:** 4 to 7 bullets, each a point with a fact or number, source, and what to show on screen, including one honest caveat and one question to ask viewers.
+> - **Thumbnail:** 2 to 4 words, expression or gesture and eye direction, plus one prop (chart, thing being judged, or circled real comment).
+> - **Call to action:** what the end asks for, and where the link goes.
+> - **Tracked link:** from the profile's pattern, if it has one.
+> - **Check before recording:** facts that move (prices, odds), claims that need proof, anything the claim rules flag.
 
 How to write the parts:
 
