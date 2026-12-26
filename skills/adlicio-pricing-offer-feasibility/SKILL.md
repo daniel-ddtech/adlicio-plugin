@@ -117,9 +117,19 @@ Output a crisp Launch Offer Spec:
 - Biggest fulfillment, onboarding, or refund feasibility risks.
 
 Only write to the user's Launch Ledger when they explicitly ask to save or
-track the pricing and offer assumptions in their workspace: persist the core
-`viability` and `feasibility` assumptions with `upsert_hypothesis` (including
-allowable CAC or deposit-rate `kill_condition` values and linked scrape ids).
+track the pricing and offer assumptions in their workspace:
+
+- If the brand does not exist yet, call `create_brand` with `monitoring: false`
+  so creating a Launch Ledger workspace does not turn on recurring paid brief
+  refreshes (7 credits) or brand digests (4 credits when new activity appears)
+  without explicit user consent, then reuse the returned brand UUID.
+- Before updating an existing hypothesis, inspect its existing
+  `supportingScrapeIds` and `counterevidenceScrapeIds` returned by
+  `get_launch_ledger`, then merge and deduplicate any newly linked scrape ids
+  before calling `upsert_hypothesis` (passing those arrays replaces them).
+- Persist the core `viability` and `feasibility` assumptions with
+  `upsert_hypothesis` (including allowable CAC or deposit-rate `kill_condition`
+  values and merged scrape ids).
 
 ## Rules
 

@@ -146,7 +146,8 @@ When the user asks to save or track the validation:
 
 - If the brand does not exist yet, call `create_brand` with `monitoring: false`
   so creating a Launch Ledger workspace does not turn on recurring paid brief
-  refreshes without explicit user consent, then reuse the returned brand UUID
+  refreshes (7 credits) or recurring brand digests (4 credits when new activity
+  appears) without explicit user consent, then reuse the returned brand UUID
   across subsequent workspace and Launch Ledger calls.
 - Before updating an existing hypothesis, call `get_launch_ledger` and merge
   any existing `supportingScrapeIds` and `counterevidenceScrapeIds` with newly
