@@ -1,8 +1,8 @@
 {
   "name": "adlicio",
   "displayName": "Adlicio",
-  "version": "1.4.7",
-  "description": "Voice-of-customer workspace, competitor ad intelligence, SEO research, and creative briefs for Claude. Turn public customer feedback and ad libraries into winning angles.",
+  "version": "1.4.8",
+  "description": "Voice-of-customer workspace, competitor ad intelligence, SEO and PPC keyword research, and creative briefs for Claude. Turn public feedback, ads, and search demand into winning angles.",
   "author": {
     "name": "Adlicio",
     "email": "team@tryadlicio.com",
