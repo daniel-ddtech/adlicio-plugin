@@ -25,30 +25,42 @@ cost 0 research credits:
 - `list_history` and `get_history_item` read whole scrapes.
 - `get_brand_research` reads a brand's avatars, angles and quotes when the
   brand already has research.
+- `get_launch_ledger` reads hypotheses, counterevidence, and prior creative
+  test outcomes for the brand so you do not repeat killed angles.
 
 If the evidence is thin, run a customer-language pass first (the
 `adlicio-customer-research` skill): one discussion source such as
 `research_topic`, plus one review source through `scrape_url`. Low-star reviews
-of competing products hold the strongest failed-solution language.
+of competing products hold the strongest failed-solution language. For a new
+product launch with unvalidated demand or pricing, run
+`adlicio-market-validation` and `adlicio-red-team-counterevidence` first.
 
 When the user wants a finished report and the scrapes exist, `start_voc_report`
 (4 research credits) builds buyer voices, ranked angles, hooks and a word bank
 in the background. Pass 1 to 30 scrape ids from `list_history` and a short
 `product_context`, then read it with `get_voc_report`.
 
-## 2. Build the angles
+## 2. Build and rank the angles
+
+State the evidence sufficiency band before ranking (for example single-source
+exploratory vs multi-source actionable, and whether counterevidence was checked).
 
 Give 3 to 5 angles. For each one:
 
 - **Problem:** the pain in one line, in the customer's words.
-- **Who says it:** the type of buyer and the situation they are in.
+- **Who says it:** the state-based buyer avatar and awareness stage (`unaware`,
+  `problem_aware`, `solution_aware`, `product_aware`, or `most_aware`).
 - **Proof:** 2 or 3 verbatim quotes, each with its source link.
 - **Hooks:** 3 hooks under 12 words that reuse the customer's phrasing.
 - **Claim limits:** what the brand must prove before it can say this.
+- **Kill condition:** the concrete metric threshold that kills or iterates this
+  angle in testing (for example 3-second hook rate, CTR, or allowable CPA).
 
-Rank the angles by how often the pain came up in the sample and how strongly
-people wrote about it. Say that frequency is frequency in the sample, not in
-the market.
+Rank the angles multiplicatively across four factors (1 to 5 each): Evidence
+depth in the sample, Voice vividness, Workaround or spend urgency, and Proof
+feasibility. A score of 1 on proof feasibility drops an angle to the bottom even
+if the pain is loud. Say clearly that frequency is frequency in the sample, not
+in the market.
 
 ## 3. Write the script, when asked
 
@@ -62,7 +74,9 @@ Use this order, in the length the user asks for:
 6. One call to action.
 
 Mark any line that needs proof from the brand, such as a result, a number or
-a guarantee.
+a guarantee. Before running paid traffic on any draft, recommend running
+`adlicio-claims-and-policy-preflight` to screen claims, disclosures, and ad
+policy risks.
 
 ## 4. Save the work
 
@@ -70,10 +84,15 @@ These calls change the user's Adlicio workspace. Make them only when the user
 wants to keep the result.
 
 - `save_script` saves an approved script to a brand's Scripts library.
+- `log_creative_test` registers the test in the brand's Launch Ledger (pass
+  `brand`, `test_key`, `angle_name`, and `channel`, plus `verdict: "pending"`
+  and optional `hypothesis_code`, `script_id`, and `compliance_status`) so
+  post-launch metrics and verdicts stay connected.
 - `create_brand` makes the brand first. An exact name that already exists
   returns the existing brand.
 - `save_evidence` keeps quotes that came from outside Adlicio, such as a pasted
-  interview or a web page, with their links.
+  interview or a web page, with their links and optional `evidence_type`,
+  `evidence_tier`, `stance`, and `hypothesis_code` metadata.
 
 ## Rules
 

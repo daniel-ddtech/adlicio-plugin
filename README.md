@@ -1,20 +1,24 @@
 # Adlicio
 
 Adlicio connects your Adlicio marketing research workspace to Claude. Marketers,
-founders, and agencies use it to research customer language across 30+ public
-feedback channels, analyze public ad libraries, organize brand research, and
-turn verbatim quotes with source links into ad angles and creative briefs.
+founders, and agencies use it to research customer language across 35+ public
+feedback channels, validate new product launches, analyze public ad libraries,
+organize brand research and launch hypotheses, and turn verbatim quotes with
+source links into compliant ad angles and creative briefs.
 
 The same connection also:
 
-- inspects public ads in the Meta Ad Library, Google's Ads Transparency Center,
-  and the LinkedIn Ad Library
+- inspects public ads across Meta Ad Library, Google Ads Transparency Center,
+  LinkedIn Ad Library, TikTok Ads, Amazon Sponsored Products, and Reddit Ads
+- researches Apple App Store and Google Play niches, keywords, and rivals
 - pulls video transcripts and landing page copy for creative teardowns
 - gets SEO and paid keyword data: keyword ideas, organic rankings, paid search keywords, live search results, and backlinks
+- persists launch hypotheses, counterevidence links, and creative test metrics
+  in each brand's Launch Ledger
 
-This plugin connects Claude to Adlicio's hosted MCP server and adds 10 skills
-that guide Claude through common marketing, keyword, and content research
-workflows.
+This plugin connects Claude to Adlicio's hosted MCP server and adds 14 skills
+that guide Claude through product launch validation, red-teaming, pricing,
+compliance pre-flight, ad angles, SEO, and content research workflows.
 
 ## Example prompts
 
@@ -31,9 +35,13 @@ workflows.
 | Skill | What it does |
 | --- | --- |
 | `adlicio-get-started` | Checks your plan and credits, explains what Adlicio can do, and suggests a first task |
+| `adlicio-market-validation` | Validates a new product or market across physical goods, software, apps, digital offers, and local services, scoring evidence sufficiency and outputting a GO, NARROW, TEST-FIRST, or KILL verdict |
+| `adlicio-red-team-counterevidence` | Searches for disconfirming buyer language, audits sampling and survivorship biases, runs a premortem, and maps the five launch risk types |
+| `adlicio-pricing-offer-feasibility` | Maps status-quo and direct alternatives, structures offer packaging, designs willingness-to-pay tests, and checks unit economics and allowable CAC |
+| `adlicio-claims-and-policy-preflight` | Screens draft hooks, scripts, UGC briefs, and landing pages for claim substantiation, disclosures, and ad policy risk with compliant rewrites |
 | `adlicio-customer-research` | Finds what customers say about a product, brand, competitor, or problem, and reports themes with verbatim quotes and source links |
-| `adlicio-ad-angles` | Writes ad angles, opening lines, and scripts where every line traces back to a customer quote |
-| `adlicio-competitor-ads` | Reviews competitors' Meta, Google, and LinkedIn ads, paid search keywords, video ad scripts, landing pages, full domain teardowns, and claim checks against real reviews |
+| `adlicio-ad-angles` | Writes ad angles, opening lines, and scripts where every line traces back to a customer quote, ranked with kill conditions and compliance handoff |
+| `adlicio-competitor-ads` | Reviews competitors' Meta, Google, LinkedIn, TikTok, Amazon, and Reddit ads, paid search keywords, video ad scripts, landing pages, full domain teardowns, and claim checks against real reviews |
 | `adlicio-seo-keywords` | Researches keyword ideas, monthly search volume, keyword difficulty, organic domain rankings, paid search keywords, live SERPs, and backlinks |
 | `adlicio-advertorial` | Plans a Meta advertorial funnel: static image ads and the linked article, grounded in customer quotes and competitor examples |
 | `adlicio-forum-answers` | Finds forum threads ranking on Google for your questions and drafts transparent answers |
@@ -47,7 +55,7 @@ profile from the creator's channel so you can review and keep it.
 
 ## Tools
 
-The hosted MCP server provides over 60 tools; Claude displays the current catalog
+The hosted MCP server provides 70 tools; Claude displays the current catalog
 when connected:
 
 - **Customer feedback and reviews:** `scrape_url`, `research_topic`,
@@ -56,9 +64,12 @@ when connected:
   `scrape_facebook_group`, `get_extension_job`, `start_instagram_followers`,
   `get_instagram_followers`
 - **Ads, creators, and video:** `find_competitor_ads`, `find_google_ads`,
-  `find_linkedin_ads`, `find_competitor_brands`, `find_tv_ads`,
+  `find_linkedin_ads`, `find_tiktok_ads`, `find_amazon_ads`,
+  `find_reddit_ads`, `find_competitor_brands`, `find_tv_ads`,
   `get_ad_transcript`, `get_video_transcript`, `find_scroll_stoppers`,
   `find_creators`, `find_video_mentions`
+- **App store intelligence:** `search_apps`, `get_app_keywords`,
+  `get_app_competitors`
 - **Competitors and SEO:** `research_competitor`, `inspect_landing_page`,
   `check_claims`, `share_claim_check`, `get_keyword_ideas`,
   `get_ranked_keywords`, `get_paid_keywords`, `get_serp_results`,
@@ -67,9 +78,10 @@ when connected:
   `find_local_businesses`, `get_linkedin_profile`
 - **Travel prices:** `search_flights`, `search_car_rentals`, `search_stays`,
   `compare_stay_prices`
-- **Brands and reports:** `create_brand`, `start_brand_research`,
-  `get_brand_research`, `start_voc_report`, `get_voc_report`, `get_audience`,
-  `save_script`, `save_evidence`
+- **Brands, Launch Ledger, and reports:** `create_brand`,
+  `start_brand_research`, `get_brand_research`, `start_voc_report`,
+  `get_voc_report`, `get_audience`, `save_script`, `save_evidence`,
+  `upsert_hypothesis`, `log_creative_test`, `get_launch_ledger`
 - **Listening and Radar:** `add_tracked_source`, `update_tracked_source`,
   `remove_tracked_source`, `list_tracked_sources`, `create_radar`,
   `update_radar`, `check_radar`, `list_radar_posts`, `set_radar_post_status`
