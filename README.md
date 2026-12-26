@@ -2,7 +2,7 @@
 
 Voice-of-customer research, competitor ad intelligence, and creative brief workspace for Claude, Claude Code, Cowork, Cursor, Codex, Copilot, Kimi, and Grok.
 
-Collect public customer feedback and reviews from Reddit, YouTube, TikTok, Instagram, Facebook, X, LinkedIn, Amazon, Trustpilot, G2, Google Maps, the app stores, and forums as verbatim quotes with source links across 30+ platforms.
+Collect public customer feedback and reviews from Reddit, YouTube, TikTok, Instagram, Facebook, X, LinkedIn, Amazon, Trustpilot, G2, Google Maps, the app stores, and forums as verbatim quotes with source links across 35+ platforms.
 
 The same connection also:
 
@@ -193,7 +193,7 @@ use research credits.
 
 | Plan | Price | Research credits a month | What it opens |
 | --- | --- | --- | --- |
-| Starter | $49 a month | 250 | The 30+ comment and review sources, the finder tools and YouTube search |
+| Starter | $49 a month | 250 | The 35+ comment and review sources, the finder tools and YouTube search |
 | Growth | $99 a month | 600 | Adds the ad tools, hooks, creators, video transcripts beyond YouTube, landing page reads, SEO tools and travel prices |
 | Scale | $199 a month | 1,200, with 3 seats | Adds the top advertisers in a niche and TV ads |
 

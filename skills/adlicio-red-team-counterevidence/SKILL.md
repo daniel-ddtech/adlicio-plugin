@@ -48,12 +48,15 @@ data across at least two channels:
   `check_claims` (10 credits; state cost first) to see which promises collapse
   under real buyer reviews.
 
-When the user wants to save or track counterevidence in their Adlicio workspace,
-store the strongest disconfirming quotes as a dedicated counterevidence set
+Note that the search and scrape calls above automatically record their results
+in research History so they can be cited later. Only save a dedicated
+counterevidence bundle or update the Launch Ledger when the user explicitly
+asks to save or track this audit: store the strongest disconfirming quotes
 using `save_evidence` with `stance: "counterevidence"`,
 `evidence_tier: "opd_public"`, and `hypothesis_code` set to the hypothesis it
-challenges. Do not write to workspace history if the user only asked for an
-informal critique.
+challenges (passing the resolved brand UUID when available). Skip
+`save_evidence` and `upsert_hypothesis` if the user only asked for an informal
+critique.
 
 ## 3. Audit sampling and survivorship bias
 

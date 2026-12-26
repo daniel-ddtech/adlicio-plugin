@@ -1,7 +1,7 @@
 {
   "name": "adlicio",
   "version": "1.5.0",
-  "description": "Reads public comments and reviews from Reddit, YouTube, TikTok, Instagram, Amazon, Trustpilot and 30+ platforms as quoted text with links. Finds competitor ads, video transcripts and SEO data.",
+  "description": "Reads public comments and reviews from Reddit, YouTube, TikTok, Instagram, Amazon, Trustpilot and 35+ platforms as quoted text with links. Finds competitor ads, video transcripts and SEO data.",
   "keywords": [
     "adlicio",
     "customer voice",
@@ -27,15 +27,15 @@
   },
   "interface": {
     "displayName": "Adlicio",
-    "shortDescription": "Reads public comments and reviews from Reddit, TikTok, Amazon and 30+ platforms, with source links.",
-    "longDescription": "Reads public comments and reviews from Reddit, YouTube, TikTok, Instagram, Amazon, Trustpilot and 30+ platforms as quoted text with links. Finds competitor ads, video transcripts and SEO keywords. Connects through hosted MCP with OAuth.",
+    "shortDescription": "Reads public comments and reviews from Reddit, TikTok, Amazon and 35+ platforms, with source links.",
+    "longDescription": "Reads public comments and reviews from Reddit, YouTube, TikTok, Instagram, Amazon, Trustpilot and 35+ platforms as quoted text with links. Finds competitor ads, video transcripts and SEO keywords. Connects through hosted MCP with OAuth.",
     "developerName": "Adlicio",
     "websiteURL": "https://tryadlicio.com/",
     "defaultLocale": "en-US",
     "mcpOverrides": {
       "adlicio": {
         "displayName": "Adlicio",
-        "description": "Reads public comments and reviews from 30+ platforms, competitor ads, video transcripts and SEO data, with source links.",
+        "description": "Reads public comments and reviews from 35+ platforms, competitor ads, video transcripts and SEO data, with source links.",
         "iconUrl": "https://raw.githubusercontent.com/daniel-ddtech/adlicio-plugin/main/assets/icon.png"
       }
     }

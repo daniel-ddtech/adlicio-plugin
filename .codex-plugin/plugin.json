@@ -1,7 +1,7 @@
 {
   "name": "adlicio",
   "version": "1.5.0",
-  "description": "Scrape comments and reviews from Reddit, YouTube, TikTok, Instagram, Amazon, Trustpilot and 30+ platforms as quoted text with links. Find competitor ads, get video transcripts and SEO keywords.",
+  "description": "Scrape comments and reviews from Reddit, YouTube, TikTok, Instagram, Amazon, Trustpilot and 35+ platforms as quoted text with links. Find competitor ads, get video transcripts and SEO keywords.",
   "author": {
     "name": "Adlicio",
     "email": "team@tryadlicio.com",
@@ -24,8 +24,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Adlicio",
-    "shortDescription": "Real customer language from Reddit, YouTube, TikTok, Amazon reviews and 30+ platforms.",
-    "longDescription": "Scrape comments and reviews from Reddit, YouTube, TikTok, Instagram, Amazon, Trustpilot and 30+ platforms as quoted text with links. Find competitor ads, get video transcripts and SEO keywords. Connects through hosted MCP with OAuth.",
+    "shortDescription": "Real customer language from Reddit, YouTube, TikTok, Amazon reviews and 35+ platforms.",
+    "longDescription": "Scrape comments and reviews from Reddit, YouTube, TikTok, Instagram, Amazon, Trustpilot and 35+ platforms as quoted text with links. Find competitor ads, get video transcripts and SEO keywords. Connects through hosted MCP with OAuth.",
     "developerName": "Adlicio",
     "category": "research",
     "websiteURL": "https://tryadlicio.com/",
