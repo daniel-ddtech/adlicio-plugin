@@ -111,7 +111,7 @@ research credits.
 
 | Plan | Price | Research credits per month | Highlights |
 | --- | --- | --- | --- |
-| Starter | $49/mo | 250 | 30+ customer feedback sources, finder tools, and YouTube search |
+| Starter | $49/mo | 250 | 35+ customer feedback sources, finder tools, and YouTube search |
 | Growth | $99/mo | 600 | Adds ad libraries, top-performing intros, creators, multi-platform video transcripts, landing page reads, SEO tools, and travel prices |
 | Scale | $199/mo | 1,200 (3 seats) | Adds top niche advertisers and TV ads |
 

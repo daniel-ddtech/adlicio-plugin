@@ -136,16 +136,27 @@ Always output:
 
 ## 6. Persist hypotheses in the Launch Ledger (only when asked to save or track)
 
-Only write to the user's Adlicio workspace when they explicitly ask to save or
-track this launch idea in their Launch Ledger. Do not call `create_brand` or
-`upsert_hypothesis` during an informal or one-off validation unless the user
-asks to save the hypotheses.
+Note that running Adlicio research tools automatically stores those lookups in
+research History so you can reuse them later. Only create a brand or write to
+the Launch Ledger when the user explicitly asks to save or track this launch
+idea. Do not call `create_brand` or `upsert_hypothesis` during an informal or
+one-off validation unless the user asks to save the hypotheses.
 
-When the user asks to save or track the validation, call `create_brand` first
-if the brand does not exist yet, then record the top 3 to 5 falsifiable launch
-assumptions using `upsert_hypothesis`. For each hypothesis include `code` (such
-as `H-01`), `vertical`, `risk_type`, `statement`, `segment`, `evidence_tier`,
-`sufficiency_score`, `supporting_scrape_ids`, and a concrete `kill_condition`.
+When the user asks to save or track the validation:
+
+- If the brand does not exist yet, call `create_brand` with `monitoring: false`
+  so creating a Launch Ledger workspace does not turn on recurring paid brief
+  refreshes without explicit user consent, then reuse the returned brand UUID
+  across subsequent workspace and Launch Ledger calls.
+- Before updating an existing hypothesis, call `get_launch_ledger` and merge
+  any existing `supportingScrapeIds` and `counterevidenceScrapeIds` with newly
+  collected scrape ids so prior links are never overwritten (passing those
+  arrays replaces them).
+- Record the top 3 to 5 falsifiable launch assumptions using
+  `upsert_hypothesis`. For each hypothesis include `code` (such as `H-01`),
+  `vertical`, `risk_type`, `statement`, `segment`, `evidence_tier`,
+  `sufficiency_score`, `supporting_scrape_ids`, and a concrete
+  `kill_condition`.
 
 Recommend running `adlicio-red-team-counterevidence` next to attack the thesis
 before finalizing positioning, pricing (`adlicio-pricing-offer-feasibility`),

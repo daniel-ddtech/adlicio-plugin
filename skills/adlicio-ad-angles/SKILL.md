@@ -34,8 +34,8 @@ If the evidence is thin, run a customer-language pass first (the
 of competing products hold the strongest failed-solution language. For a new
 product launch with unvalidated demand or pricing, run
 `adlicio-market-validation` and `adlicio-red-team-counterevidence` first
-(read-only unless the user asks to save hypotheses or evidence to their
-workspace).
+(research calls automatically save to History, while brand, evidence, and
+Launch Ledger writes wait until the user asks to save or track them).
 
 When the user wants a finished report and the scrapes exist, `start_voc_report`
 (4 research credits) builds buyer voices, ranked angles, hooks and a word bank
@@ -85,13 +85,16 @@ policy risks.
 These calls change the user's Adlicio workspace. Make them only when the user
 wants to keep the result.
 
-- `save_script` saves an approved script to a brand's Scripts library.
-- `log_creative_test` registers the test in the brand's Launch Ledger (pass
-  `brand`, `test_key`, `angle_name`, and `channel`, plus `verdict: "pending"`
-  and optional `hypothesis_code`, `script_id`, and `compliance_status`) so
-  post-launch metrics and verdicts stay connected.
-- `create_brand` makes the brand first. An exact name that already exists
-  returns the existing brand.
+- `save_script` saves an approved script to a brand's Scripts library (pass the
+  resolved brand UUID when available so all writes target the same brand).
+- `log_creative_test` registers or updates the test in the brand's Launch
+  Ledger (pass `brand`, `test_key`, `angle_name`, and `channel`, plus optional
+  `hypothesis_code`, `script_id`, and `compliance_status`; omit `verdict` when
+  registering or re-saving so new tests default to `pending` without resetting
+  an existing `scale`, `iterate`, or `kill` verdict on a repeated `test_key`).
+- `create_brand` makes the brand first (pass `monitoring: false` unless the
+  user explicitly asks for recurring scheduled brief refreshes). An exact name
+  that already exists returns the existing brand.
 - `save_evidence` keeps quotes that came from outside Adlicio, such as a pasted
   interview or a web page, with their links and optional `evidence_type`,
   `evidence_tier`, `stance`, and `hypothesis_code` metadata.
