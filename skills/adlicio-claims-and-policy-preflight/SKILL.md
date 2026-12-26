@@ -33,7 +33,7 @@ creative and landing pages before publishing.
   `check_claims` (10 credits; state cost first) to see where marketing claims
   already clash with real buyer reviews.
 - If tracking a brand, call `get_launch_ledger` (0 credits) to identify the
-  `test_key` entries whose compliance status should be updated.
+  `testKey` entries whose compliance status should be updated.
 
 ## 2. Run the five-point compliance screen
 
@@ -99,12 +99,13 @@ End with an overall pre-flight status:
 - `blocked`: contains unsubstantiated or policy-prohibited claims that must be
   rewritten or legally cleared before launch.
 
-## 4. Update the Launch Ledger
+## 4. Update the Launch Ledger (only when asked to save)
 
-When auditing creative tests tracked in a brand's Launch Ledger (and the user
-wants the status saved), call `log_creative_test` with `brand`, `test_key`, and
-`compliance_status` (`passed`, `needs_disclosure`, or `blocked`). If adding
-required fixes to `learning_note`, read the existing `learning_note` from
+Only write to the user's Launch Ledger when the user explicitly asks to save
+the compliance status to their workspace: call `log_creative_test` with
+`brand`, `test_key` (from the `testKey` field returned by `get_launch_ledger`),
+and `compliance_status` (`passed`, `needs_disclosure`, or `blocked`). If adding
+required fixes to `learning_note`, read the existing `learningNote` field from
 `get_launch_ledger` first and append rather than overwriting earlier notes.
 Never mark `passed` while any `BLOCKER` or unconfirmed `NEEDS_SUBSTANTIATION`
 item remains open.

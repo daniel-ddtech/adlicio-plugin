@@ -95,15 +95,16 @@ Explicitly evaluate four structural distortions in the collected corpus:
    - **Ethical and compliance:** do product claims, data practices, or platform
      ad rules create legal, refund, or account-ban risk?
 
-## 5. Update the Launch Ledger (when tracking a brand)
+## 5. Update the Launch Ledger (only when asked to save or track)
 
-Only write to the user's Launch Ledger when they are tracking this brand or ask
-to persist the audit:
+Only write to the user's Launch Ledger when they explicitly ask to save or
+track the audit in their workspace:
 
 - Before updating an existing hypothesis, inspect its existing
-  `counterevidence_scrape_ids` from `get_launch_ledger`, then merge and
-  deduplicate any newly collected scrape ids before calling `upsert_hypothesis`
-  (passing `counterevidence_scrape_ids` replaces the stored array). Tighten
+  `counterevidenceScrapeIds` field returned by `get_launch_ledger`, then merge
+  and deduplicate any newly collected scrape ids before calling
+  `upsert_hypothesis` with `counterevidence_scrape_ids` (passing
+  `counterevidence_scrape_ids` replaces the stored array). Tighten
   `kill_condition`, update `decision_note`, or move `status` to `invalidated`
   when disconfirming evidence breaks the bet.
 - Create new hypotheses for major uncovered `viability`, `feasibility`,
