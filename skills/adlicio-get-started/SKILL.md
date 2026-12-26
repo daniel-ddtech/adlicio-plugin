@@ -26,9 +26,10 @@ pages and positioning.
    - **Launching a new product end to end:** start with
      `adlicio-market-validation`, then `adlicio-red-team-counterevidence`,
      `adlicio-pricing-offer-feasibility`, `adlicio-ad-angles`, and
-     `adlicio-claims-and-policy-preflight`, saving hypotheses and test results
-     with `upsert_hypothesis` and `log_creative_test` and reviewing progress
-     with `get_launch_ledger`.
+     `adlicio-claims-and-policy-preflight`, reviewing progress with
+     `get_launch_ledger` and, when the user asks to save or track them, saving
+     hypotheses and test results with `upsert_hypothesis` and
+     `log_creative_test`.
    - **A physical product:** the 1 to 3 star reviews on the product's or a
      competitor's Amazon listing through `scrape_url`, plus `find_amazon_ads`
      and `find_products`.
