@@ -6,11 +6,12 @@ Collect public customer feedback and reviews from Reddit, YouTube, TikTok, Insta
 
 The same connection also:
 
-- inspects competitor ads in the Meta Ad Library, Google Ads Transparency Center, and LinkedIn Ad Library
+- inspects competitor ads in the Meta Ad Library, Google Ads Transparency Center, LinkedIn Ad Library, TikTok Ads, Amazon Sponsored Products, and Reddit Ads
 - pulls transcripts from YouTube, TikTok, Instagram, and LinkedIn videos
-- retrieves SEO keyword volumes, organic rankings, paid search keywords, live SERP results, and domain backlinks
+- retrieves SEO keyword volumes, organic rankings, paid search keywords, live SERP results, domain backlinks, and App Store / Google Play intelligence
+- tracks falsifiable launch hypotheses and creative test outcomes in each brand's Launch Ledger
 
-This plugin connects your AI assistant to [Adlicio](https://tryadlicio.com)'s hosted MCP server and adds 10 structured marketing, keyword, and research skills.
+This plugin connects your AI assistant to [Adlicio](https://tryadlicio.com)'s hosted MCP server and adds 14 structured marketing, launch-validation, keyword, and research skills.
 
 - **Official Claude Directory Plugin (1-click install):** [Install Adlicio in Claude](https://claude.ai/plugins/id/60be59b3-fd58-4997-9057-65212e6bab1d%40anthropic-plugin-directory?via=directory)
 - **Plugin overview & prompts:** <https://tryadlicio.com/claude-plugin>
@@ -20,7 +21,7 @@ This plugin connects your AI assistant to [Adlicio](https://tryadlicio.com)'s ho
 
 ### Claude (Claude.ai, Desktop, Cowork, and Claude Code)
 
-1. Open the [official Adlicio plugin in the Claude Directory](https://claude.ai/plugins/id/60be59b3-fd58-4997-9057-65212e6bab1d%40anthropic-plugin-directory?via=directory) and select **Add** (installs the bundled `adlicio` MCP connector plus all 10 skills).
+1. Open the [official Adlicio plugin in the Claude Directory](https://claude.ai/plugins/id/60be59b3-fd58-4997-9057-65212e6bab1d%40anthropic-plugin-directory?via=directory) and select **Add** (installs the bundled `adlicio` MCP connector plus all 14 skills).
 2. Open the plugin from [your plugins](https://claude.ai/customize/plugins/yours) and connect **Adlicio** under **Connectors**. Sign in to your Adlicio account via OAuth in the window that opens. On Team and Enterprise plans, an Owner adds the connector for the organization first, and each member connects their own Adlicio account.
 3. Describe the task in plain words, or type `/` and pick an Adlicio skill.
 
@@ -98,9 +99,13 @@ Steps for other apps, such as ChatGPT, Perplexity and Cursor, start at
 | Skill | What it does |
 | --- | --- |
 | `adlicio-get-started` | Checks your plan and credits, says what Adlicio can do, and suggests a first task |
+| `adlicio-market-validation` | Validates a new product idea across any vertical (DTC, SaaS, mobile apps, digital, local) with Demand, Alternatives, and Willingness-to-Pay scoring, real buying signals vs polite interest, and Launch Ledger hypotheses |
+| `adlicio-red-team-counterevidence` | Actively hunts for counterevidence, churn reasons, graveyard competitors, and fatal assumptions before you spend budget |
+| `adlicio-pricing-offer-feasibility` | Benchmarks competitor pricing tiers, IAPs, guarantees, bundles, and delivery friction against real customer price objections |
+| `adlicio-claims-and-policy-preflight` | Audits ad scripts, hooks, and landing pages for FTC/FDA/platform policy risk and attaches verified proof before spending on media |
 | `adlicio-customer-research` | Finds what customers say about a product, brand, competitor or problem, and reports the themes with verbatim quotes and links |
-| `adlicio-ad-angles` | Writes ad angles, hooks and scripts in which every line traces back to a customer quote |
-| `adlicio-competitor-ads` | Reads competitors' Meta, Google, and LinkedIn ads, paid search keywords, video ad scripts, landing pages, domain teardowns, and claim checks |
+| `adlicio-ad-angles` | Writes ad angles, hooks and scripts in which every line traces back to a customer quote, and logs tests into the Launch Ledger |
+| `adlicio-competitor-ads` | Reads competitors' Meta, Google, LinkedIn, TikTok, Amazon, and Reddit ads, paid search keywords, video ad scripts, landing pages, domain teardowns, and claim checks |
 | `adlicio-seo-keywords` | Researches keyword ideas, monthly search volume, keyword difficulty, organic domain rankings, paid search keywords, live SERPs, and backlinks |
 | `adlicio-advertorial` | Plans a Meta advertorial funnel: static image ads and the article they link to, built from customer quotes and the advertorials competitors run |
 | `adlicio-forum-answers` | Finds forum threads that rank on Google for your questions and drafts honest answers that disclose your product |
@@ -121,20 +126,22 @@ The server exposes Adlicio's full MCP tool catalog. Claude shows the current lis
   `start_deep_scrape`, `get_deep_scrape`, `scrape_facebook_group`,
   `get_extension_job`, `start_instagram_followers`, `get_instagram_followers`
 - **Ads, creators and video:** `find_competitor_ads`, `find_google_ads`,
-  `find_linkedin_ads`, `find_competitor_brands`, `find_tv_ads`,
+  `find_linkedin_ads`, `find_tiktok_ads`, `find_amazon_ads`,
+  `find_reddit_ads`, `find_competitor_brands`, `find_tv_ads`,
   `get_ad_transcript`, `get_video_transcript`, `find_scroll_stoppers`,
   `find_creators`, `find_video_mentions`
 - **Competitors and SEO:** `research_competitor`, `inspect_landing_page`,
   `check_claims`, `share_claim_check`, `get_keyword_ideas`,
   `get_ranked_keywords`, `get_paid_keywords`, `get_serp_results`,
-  `get_backlinks`
+  `get_backlinks`, `search_apps`, `get_app_keywords`, `get_app_competitors`
 - **Products, people and places:** `find_products`, `find_early_products`,
   `find_local_businesses`, `get_linkedin_profile`
 - **Travel prices:** `search_flights`, `search_car_rentals`, `search_stays`,
   `compare_stay_prices`
-- **Brands and reports:** `create_brand`, `start_brand_research`,
-  `get_brand_research`, `start_voc_report`, `get_voc_report`, `get_audience`,
-  `save_script`, `save_evidence`
+- **Brands, reports and Launch Ledger:** `create_brand`,
+  `start_brand_research`, `get_brand_research`, `start_voc_report`,
+  `get_voc_report`, `get_audience`, `save_script`, `save_evidence`,
+  `upsert_hypothesis`, `log_creative_test`, `get_launch_ledger`
 - **Listening and Radar:** `add_tracked_source`, `update_tracked_source`,
   `remove_tracked_source`, `list_tracked_sources`,
   `create_radar`, `update_radar`, `check_radar`, `list_radar_posts`,
@@ -142,13 +149,15 @@ The server exposes Adlicio's full MCP tool catalog. Claude shows the current lis
 - **History and account:** `list_history`, `get_history_item`,
   `search_history`, `whoami`
 
-`scrape_url` reads Amazon, Trustpilot, G2, Etsy, Walmart, eBay, Sephora, Ulta,
-AliExpress, TripAdvisor, Better Business Bureau, Yelp, Google Maps, Reviews.io,
-Shopify product pages with Yotpo, Loox or Judge.me reviews, the Apple App
-Store, Google Play, Steam, YouTube, TikTok, Instagram, public Facebook posts,
-public LinkedIn posts, X, Reddit threads and profiles, Hacker News, Product
-Hunt, Quora, Stack Exchange, Blind, forum threads (Discourse, XenForo,
-vBulletin, phpBB, Invision), Disqus comments and Notion pages.
+`scrape_url` reads Amazon, Trustpilot, G2, Capterra, AlternativeTo, Shopify
+App Store, AppSumo, Chrome Web Store, Angi, Nextdoor, Etsy, Walmart, eBay,
+Sephora, Ulta, AliExpress, TripAdvisor, Better Business Bureau, Yelp, Google
+Maps, Reviews.io, Shopify product pages with Yotpo, Loox, Judge.me, Ryviu,
+LAI, or Okendo reviews, the Apple App Store, Google Play, Steam, YouTube,
+TikTok, Instagram, public Facebook posts, public LinkedIn posts, X, Reddit
+threads and profiles, Hacker News, Product Hunt, Quora, Stack Exchange, Blind,
+forum threads (Discourse, XenForo, vBulletin, phpBB, Invision), Disqus
+comments and Notion pages.
 
 ## What this plugin runs, sends and fetches
 

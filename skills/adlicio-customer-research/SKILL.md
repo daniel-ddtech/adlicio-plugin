@@ -46,6 +46,9 @@ account.
 
 For ad angles and scripts built on the findings, use the `adlicio-ad-angles`
 skill. For competitor ads and funnels, use the `adlicio-competitor-ads` skill.
+For new product launches, use `adlicio-market-validation`,
+`adlicio-red-team-counterevidence`, `adlicio-pricing-offer-feasibility`, and
+`adlicio-claims-and-policy-preflight`.
 
 ## Tools
 
@@ -56,8 +59,9 @@ skill. For competitor ads and funnels, use the `adlicio-competitor-ads` skill.
 | `search_reddit`, `search_youtube`, `search_blind`, `search_hackernews`, `find_forum_threads` | Find discussions and Google page-1 forum threads for a keyword |
 | `get_video_transcript`, `find_video_mentions` | The spoken words of TikTok, Instagram, YouTube or LinkedIn videos, and mentions inside video transcripts |
 | `find_scroll_stoppers`, `find_creators` | Top TikTok and Instagram videos with their hooks, and the creators behind them |
-| `find_competitor_brands`, `find_competitor_ads`, `find_google_ads`, `find_linkedin_ads` | Brands advertising in a niche, and their Meta, Google, and LinkedIn ads |
-| `research_competitor`, `check_claims`, `share_claim_check` | Full competitor domain teardown, brand claim verification against reviews, and optional share page |
+| `find_competitor_brands`, `find_competitor_ads`, `find_google_ads`, `find_linkedin_ads`, `find_tiktok_ads`, `find_amazon_ads`, `find_reddit_ads` | Brands advertising in a niche, and their Meta, Google, LinkedIn, TikTok, Amazon and Reddit ads |
+| `search_apps`, `get_app_keywords`, `get_app_competitors` | App Store and Google Play niche search, in-app purchase pricing, organic store search volume and competing apps |
+| `research_competitor`, `check_claims`, `share_claim_check` | Full competitor domain teardown (with multi-engine AI visibility), brand claim verification against reviews, and optional share page |
 | `get_ad_transcript`, `inspect_landing_page`, `find_tv_ads` | A Meta video ad's script, a landing page's copy, public TV ad catalogs |
 | `get_keyword_ideas`, `get_ranked_keywords`, `get_paid_keywords`, `get_serp_results`, `get_backlinks` | SEO keyword volumes, organic rankings, paid Google Ads keywords, live Google SERPs, and backlink profiles |
 | `find_products`, `find_early_products`, `find_local_businesses` | Google Shopping listings and Google Maps business lookups |
@@ -69,18 +73,21 @@ skill. For competitor ads and funnels, use the `adlicio-competitor-ads` skill.
 | `start_instagram_followers`, `get_instagram_followers` | Background follower export for a public Instagram account |
 | `add_tracked_source`, `update_tracked_source`, `remove_tracked_source`, `list_tracked_sources` | Sources Adlicio checks on a schedule (add, pause/reschedule, remove, list) |
 | `create_radar`, `update_radar`, `check_radar`, `list_radar_posts`, `set_radar_post_status` | Watch subreddits for new posts from people the user can help |
+| `upsert_hypothesis`, `log_creative_test`, `get_launch_ledger` | Track falsifiable launch hypotheses, counterevidence links, creative test metrics, verdicts and learning notes per brand |
 | `list_history`, `search_history`, `get_history_item` | Read past work without rescraping |
-| `save_evidence`, `save_script` | Keep quotes from the conversation, or an approved ad script |
+| `save_evidence`, `save_script` | Keep quotes from the conversation (with optional evidence tier, stance and hypothesis link), or an approved ad script |
 | `scrape_facebook_group`, `get_extension_job` | Private Facebook group scrape through the user's Chrome extension |
 | `whoami` | Connected account, plan, and remaining credits |
 
 ## Supported sources for `scrape_url`
 
-Reviews: Amazon, Trustpilot, G2, Etsy, Walmart, eBay, Sephora, Ulta,
-AliExpress, TripAdvisor, Better Business Bureau, Yelp, Google Maps, ReviewsIO, and
-Shopify or other DTC product pages with Yotpo, Loox, JudgeMe or Okendo widgets.
+Reviews: Amazon, Trustpilot, G2, Capterra, AppSumo, AlternativeTo, Etsy,
+Walmart, eBay, Sephora, Ulta, AliExpress, TripAdvisor, Better Business Bureau,
+Angi, Nextdoor, Yelp, Google Maps, ReviewsIO, and Shopify or other DTC product
+pages with Yotpo, Loox, JudgeMe or Okendo widgets.
 
-App stores: the Apple App Store, Google Play and Steam.
+App stores and directories: the Apple App Store, Google Play, Shopify App Store,
+Chrome Web Store and Steam.
 
 Comments: YouTube, TikTok, Instagram posts and reels, public Facebook posts,
 public LinkedIn posts, X posts, Reddit threads and profiles, Hacker News,
@@ -98,11 +105,12 @@ Do not claim support for a platform that is not listed.
 Paid tools need a Starter, Growth or Scale plan (from $49 a month), and some
 need Growth or Scale. Other accounts may connect but have limited tool access.
 `whoami` reports the connected account's access
-and research balance. Reading stored history costs 0. `scrape_url` costs 0 on
-YouTube, the app stores, Steam, Shopify pages and Amazon reviews Adlicio
-already holds; 1 credit on Reddit, Trustpilot, G2, Instagram, TikTok and most
-other sources; 2 for a live Amazon pull (1 per 7 reviews, at least 2, when a
-backup source reads it); and 4 for a full Google Maps pull.
+and research balance. Reading stored history costs 0. `scrape_url` costs 0 on YouTube, the app stores, Shopify App Store, Chrome Web
+Store, AppSumo, Nextdoor, Steam, Shopify pages and Amazon reviews Adlicio
+already holds; 1 credit on Reddit, Trustpilot, G2, Capterra, Angi,
+AlternativeTo, Instagram, TikTok and most other sources; 2 for a live Amazon
+pull (1 per 7 reviews, at least 2, when a backup source reads it); and 3 for a
+default Google Maps pull of up to 100 reviews (4 for a larger pull).
 Other research tools state their own cost. Read each tool's current
 description before metered work and keep usage within the user's request. If
 a call fails on access or credits, explain the result and do not retry in a

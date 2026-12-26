@@ -16,21 +16,34 @@ pages and positioning.
 1. Call `whoami`. It costs 0 research credits. Tell the user their plan and
    their remaining research credits in one line.
 2. Say in two or three sentences what Adlicio can do here: read comments and
-   reviews across 30+ platforms, search Reddit, YouTube, Blind and Hacker News,
-   inspect competitors' Meta, Google and LinkedIn ads, run competitor teardowns,
-   claim checks and SEO lookups, and keep results in the user's Adlicio history
-   and brands.
+   reviews across 35+ platforms, search Reddit, YouTube, Blind and Hacker News,
+   inspect competitors' Meta, Google, LinkedIn, TikTok, Amazon and Reddit ads,
+   research App Store and Google Play niches, run competitor teardowns, claim
+   checks and SEO lookups, and track launch hypotheses and creative tests in
+   the user's Adlicio brands and Launch Ledger.
 3. Ask which product, competitor or market the user wants to understand. Then
    offer one first task that fits:
+   - **Launching a new product end to end:** start with
+     `adlicio-market-validation`, then `adlicio-red-team-counterevidence`,
+     `adlicio-pricing-offer-feasibility`, `adlicio-ad-angles`, and
+     `adlicio-claims-and-policy-preflight`, saving hypotheses and test results
+     with `upsert_hypothesis` and `log_creative_test` and reviewing progress
+     with `get_launch_ledger`.
    - **A physical product:** the 1 to 3 star reviews on the product's or a
-     competitor's Amazon listing, through `scrape_url`.
-   - **An app or a game:** App Store, Google Play or Steam reviews, through
+     competitor's Amazon listing through `scrape_url`, plus `find_amazon_ads`
+     and `find_products`.
+   - **An app or a game:** `search_apps`, `get_app_keywords`,
+     `get_app_competitors`, and App Store, Google Play or Steam reviews through
      `scrape_url`.
-   - **Software or a service:** Trustpilot or G2 reviews through `scrape_url`,
+   - **Software or a service:** Trustpilot, G2, Capterra, Shopify App Store,
+     Chrome Web Store, AppSumo or AlternativeTo reviews through `scrape_url`,
      and Hacker News threads through `search_hackernews`.
+   - **A local service:** Angi, Nextdoor, Google Maps or Yelp reviews through
+     `scrape_url`, plus `find_local_businesses`.
    - **A problem or a niche:** `research_topic` for what people say on Reddit.
-   - **Competitor ads:** `find_competitor_ads` (Meta), `find_google_ads`, or
-     `find_linkedin_ads` for a brand or niche.
+   - **Competitor ads:** `find_competitor_ads` (Meta), `find_google_ads`,
+     `find_linkedin_ads`, `find_tiktok_ads`, `find_amazon_ads`, or
+     `find_reddit_ads` for a brand or niche.
    - **Full competitor teardown or claim check:** `research_competitor` on a
      domain, or `check_claims` to test a brand's ad and page claims against its
      own reviews.

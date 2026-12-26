@@ -23,7 +23,7 @@ variants of the niche (for example "frozen shoulder", "shoulder pain relief",
 "stiff shoulder") and a country. It ranks up to 20 brands by their live ads in
 the niche. Costs 3 research credits per scan.
 
-## 2. Read one brand's ads (Meta, Google, LinkedIn)
+## 2. Read one brand's ads (Meta, Google, LinkedIn, TikTok, Amazon, Reddit)
 
 - **Meta Ad Library:** call `find_competitor_ads` with the brand name or its
   domain (1 credit per search, not per ad). Useful options:
@@ -38,10 +38,22 @@ the niche. Costs 3 research credits per scan.
 - **LinkedIn Ad Library:** call `find_linkedin_ads` with a B2B company's domain
   for LinkedIn copy, headlines, CTAs, and formats (1 credit; free if no ads are
   found).
+- **TikTok Ads:** call `find_tiktok_ads` with a brand's domain or a keyword for
+  brand ad videos, Ads Library listings, and Creative Center top ads (1 credit;
+  free if no ads are found). Pass supported TikTok post or share URLs (not
+  direct CDN media URLs) to `get_video_transcript` or `scrape_url`.
+- **Amazon Sponsored Products:** call `find_amazon_ads` with a product keyword
+  and marketplace country to see sponsored rank, organic rank, prices, and
+  canonical listing links ready for `scrape_url` (1 credit; free if none).
+- **Reddit Ads:** call `find_reddit_ads` with up to 5 niche subreddits (plus
+  optional `brand_name` filter, or `domain` to also run a Reddit Pixel check)
+  to capture live promoted posts served in those communities (1 credit; free
+  only when neither matching ads nor a positive Reddit Pixel signal are found).
 - **Full single-domain teardown:** when the user wants everything on one
-  competitor (offer, search traffic, keywords, Meta ads, Trustpilot reviews,
-  Reddit, and social) in one pass, call `research_competitor` (10 credits; say
-  the cost before calling).
+  competitor (offer, search traffic, keywords, AI visibility across ChatGPT,
+  Gemini, and Bing by passing both `category` and `ai_engines`, Meta ads,
+  Trustpilot reviews, Reddit, and social) in one pass, call
+  `research_competitor` (10 credits; say the cost before calling).
 
 ## 3. Go deeper on the best ads
 
