@@ -93,8 +93,9 @@ wants to keep the result.
   registering or re-saving so new tests default to `pending` without resetting
   an existing `scale`, `iterate`, or `kill` verdict on a repeated `test_key`).
 - `create_brand` makes the brand first (pass `monitoring: false` unless the
-  user explicitly asks for recurring scheduled brief refreshes). An exact name
-  that already exists returns the existing brand.
+  user explicitly asks for recurring scheduled brief refreshes at 7 credits and
+  brand digests at 4 credits when new activity appears). An exact name that
+  already exists returns the existing brand.
 - `save_evidence` keeps quotes that came from outside Adlicio, such as a pasted
   interview or a web page, with their links and optional `evidence_type`,
   `evidence_tier`, `stance`, and `hypothesis_code` metadata.
