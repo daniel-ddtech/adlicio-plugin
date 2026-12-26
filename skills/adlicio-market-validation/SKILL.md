@@ -134,12 +134,17 @@ Always output:
    page, deposit, or small creative batch) with one measurable pass threshold
    and one measurable kill condition.
 
-## 6. Persist hypotheses in the Launch Ledger
+## 6. Persist hypotheses in the Launch Ledger (only when asked to save or track)
 
-When working on a brand (call `create_brand` first if the user asks to track
-this idea), record the top 3 to 5 falsifiable launch assumptions using
-`upsert_hypothesis`. For each hypothesis include `code` (such as `H-01`),
-`vertical`, `risk_type`, `statement`, `segment`, `evidence_tier`,
+Only write to the user's Adlicio workspace when they explicitly ask to save or
+track this launch idea in their Launch Ledger. Do not call `create_brand` or
+`upsert_hypothesis` during an informal or one-off validation unless the user
+asks to save the hypotheses.
+
+When the user asks to save or track the validation, call `create_brand` first
+if the brand does not exist yet, then record the top 3 to 5 falsifiable launch
+assumptions using `upsert_hypothesis`. For each hypothesis include `code` (such
+as `H-01`), `vertical`, `risk_type`, `statement`, `segment`, `evidence_tier`,
 `sufficiency_score`, `supporting_scrape_ids`, and a concrete `kill_condition`.
 
 Recommend running `adlicio-red-team-counterevidence` next to attack the thesis

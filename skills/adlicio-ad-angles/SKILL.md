@@ -33,7 +33,9 @@ If the evidence is thin, run a customer-language pass first (the
 `research_topic`, plus one review source through `scrape_url`. Low-star reviews
 of competing products hold the strongest failed-solution language. For a new
 product launch with unvalidated demand or pricing, run
-`adlicio-market-validation` and `adlicio-red-team-counterevidence` first.
+`adlicio-market-validation` and `adlicio-red-team-counterevidence` first
+(read-only unless the user asks to save hypotheses or evidence to their
+workspace).
 
 When the user wants a finished report and the scrapes exist, `start_voc_report`
 (4 research credits) builds buyer voices, ranked angles, hooks and a word bank

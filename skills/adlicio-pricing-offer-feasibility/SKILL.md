@@ -116,9 +116,10 @@ Output a crisp Launch Offer Spec:
 - Risk reversal or guarantee (only terms the user confirms they can fulfill).
 - Biggest fulfillment, onboarding, or refund feasibility risks.
 
-When tracking a brand, persist the core `viability` and `feasibility`
-assumptions with `upsert_hypothesis` (including allowable CAC or deposit-rate
-`kill_condition` values and linked scrape ids).
+Only write to the user's Launch Ledger when they explicitly ask to save or
+track the pricing and offer assumptions in their workspace: persist the core
+`viability` and `feasibility` assumptions with `upsert_hypothesis` (including
+allowable CAC or deposit-rate `kill_condition` values and linked scrape ids).
 
 ## Rules
 
