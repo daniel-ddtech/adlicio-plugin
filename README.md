@@ -6,7 +6,7 @@ Collect public customer feedback and reviews from Reddit, YouTube, TikTok, Insta
 
 The same connection also:
 
-- scrapes any public web page, documentation site, or PDF into clean Markdown (with geo country targeting and rendered screenshots), searches and scrapes top web pages in one call, extracts structured JSON, maps up to 500 site URLs, and crawls up to 100 pages
+- scrapes any public web page, documentation site, or PDF into clean Markdown (with geo country targeting and rendered screenshots), searches and scrapes top web pages in one call, extracts structured JSON, maps up to 500 site URLs, crawls up to 100 pages, and monitors watched competitor pages for price, headline, or copy changes with email and Slack alerts
 - reads live Whop Trends market data (gross revenue, active/new businesses, AOV, repeat rate, median revenue, and period-over-period growth across ~1,000 niches and 7 business models at 0 credits)
 - inspects competitor ads in the Meta Ad Library, Google Ads Transparency Center, LinkedIn Ad Library, TikTok Ads, Amazon Sponsored Products, and Reddit Ads
 - pulls transcripts from YouTube, TikTok, Instagram, and LinkedIn videos
@@ -151,8 +151,8 @@ The server exposes Adlicio's full MCP tool catalog. Claude shows the current lis
   `start_brand_research`, `get_brand_research`, `start_voc_report`,
   `get_voc_report`, `get_audience`, `save_script`, `save_evidence`,
   `upsert_hypothesis`, `log_creative_test`, `get_launch_ledger`
-- **Listening and Radar:** `add_tracked_source`, `update_tracked_source`,
-  `remove_tracked_source`, `list_tracked_sources`,
+- **Listening and Radar:** `add_tracked_source` (comments, reviews, competitor Meta ads via `meta_ads`, or competitor web pages via `web_page`), `update_tracked_source`,
+  `remove_tracked_source`, `list_tracked_sources`, `check_watched_page`,
   `create_radar`, `update_radar`, `check_radar`, `list_radar_posts`,
   `set_radar_post_status`
 - **History and account:** `list_history`, `get_history_item`,
@@ -214,8 +214,10 @@ Each tool states its price in its description, and every charged result shows
 the credits left. Some examples:
 
 - **0 credits:** `whoami`, reading your history, `get_whop_trends`,
-  `search_youtube`, `search_hackernews`, and `scrape_url` on YouTube, the App
-  Store, Google Play, Steam and Hacker News
+  `check_watched_page` (0 credits to check; 1 credit only when a meaningful
+  change delivers an email or Slack alert), `search_youtube`,
+  `search_hackernews`, and `scrape_url` on YouTube, the App Store, Google Play,
+  Steam and Hacker News
 - **1 credit:** `scrape_url` on Reddit, Trustpilot, G2, Instagram, TikTok,
   Facebook, LinkedIn or X; `scrape_web` per 10 scraped, searched, extracted, or
   crawled pages or per site map (crawls hold upfront for `max_pages` and refund

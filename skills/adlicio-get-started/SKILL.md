@@ -54,6 +54,10 @@ pages and positioning.
      `adlicio-web-scraper` skill) to read 1 to 10 URLs as Markdown (with geo
      targeting and screenshots), search and scrape top pages in one call,
      extract structured JSON, map up to 500 site URLs, or crawl up to 100 pages.
+     To keep watching a competitor's pricing, landing, or changelog page for
+     meaningful changes, use `add_tracked_source` (`kind: "web_page"`) and
+     `check_watched_page` (0 credits to check; 1 credit only when an alert is
+     delivered).
    - **Online niche revenue and growth trends:** `get_whop_trends` (0 credits)
      for live revenue, active businesses, AOV, repeat rate, and growth across
      ~1,000 niches and 7 business models.

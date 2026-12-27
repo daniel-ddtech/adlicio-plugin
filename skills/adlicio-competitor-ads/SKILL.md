@@ -84,9 +84,13 @@ Call `share_claim_check` only if the user asks for a public share link.
 
 `add_tracked_source` with kind `meta_ads` and target `COUNTRY:domain` (two-letter
 country code, colon, and bare domain) checks a competitor's live ad count every
-week and emails the owner when it jumps. The brand must exist first (`create_brand`).
-Use `update_tracked_source` to pause or reschedule a source, and
-`remove_tracked_source` to delete one (cannot be undone). These change the
+week and alerts the owner when it jumps. To watch a competitor's pricing,
+landing, or changelog page for meaningful price, headline, or copy changes, use
+`add_tracked_source` with kind `web_page` and the full `https://` URL (and call
+`check_watched_page` to inspect changes immediately; 0 credits to check, 1
+credit only when an alert is delivered). The brand must exist first
+(`create_brand`). Use `update_tracked_source` to pause or reschedule a source,
+and `remove_tracked_source` to delete one (cannot be undone). These change the
 user's workspace, so ask first.
 
 ## Report
