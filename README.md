@@ -6,12 +6,13 @@ Collect public customer feedback and reviews from Reddit, YouTube, TikTok, Insta
 
 The same connection also:
 
+- scrapes any public web page, documentation site, or PDF into clean Markdown, maps up to 500 site URLs, and crawls up to 100 pages
 - inspects competitor ads in the Meta Ad Library, Google Ads Transparency Center, LinkedIn Ad Library, TikTok Ads, Amazon Sponsored Products, and Reddit Ads
 - pulls transcripts from YouTube, TikTok, Instagram, and LinkedIn videos
 - retrieves SEO keyword volumes, organic rankings, paid search keywords, live SERP results, domain backlinks, and App Store / Google Play intelligence
 - tracks falsifiable launch hypotheses and creative test outcomes in each brand's Launch Ledger
 
-This plugin connects your AI assistant to [Adlicio](https://tryadlicio.com)'s hosted MCP server and adds 14 structured marketing, launch-validation, keyword, and research skills.
+This plugin connects your AI assistant to [Adlicio](https://tryadlicio.com)'s hosted MCP server and adds 15 structured marketing, launch-validation, keyword, web-reading, and research skills.
 
 - **Official Claude Directory Plugin (1-click install):** [Install Adlicio in Claude](https://claude.ai/plugins/id/60be59b3-fd58-4997-9057-65212e6bab1d%40anthropic-plugin-directory?via=directory)
 - **Plugin overview & prompts:** <https://tryadlicio.com/claude-plugin>
@@ -21,7 +22,7 @@ This plugin connects your AI assistant to [Adlicio](https://tryadlicio.com)'s ho
 
 ### Claude (Claude.ai, Desktop, Cowork, and Claude Code)
 
-1. Open the [official Adlicio plugin in the Claude Directory](https://claude.ai/plugins/id/60be59b3-fd58-4997-9057-65212e6bab1d%40anthropic-plugin-directory?via=directory) and select **Add** (installs the bundled `adlicio` MCP connector plus all 14 skills).
+1. Open the [official Adlicio plugin in the Claude Directory](https://claude.ai/plugins/id/60be59b3-fd58-4997-9057-65212e6bab1d%40anthropic-plugin-directory?via=directory) and select **Add** (installs the bundled `adlicio` MCP connector plus all 15 skills).
 2. Open the plugin from [your plugins](https://claude.ai/customize/plugins/yours) and connect **Adlicio** under **Connectors**. Sign in to your Adlicio account via OAuth in the window that opens. On Team and Enterprise plans, an Owner adds the connector for the organization first, and each member connects their own Adlicio account.
 3. Describe the task in plain words, or type `/` and pick an Adlicio skill.
 
@@ -93,6 +94,7 @@ Steps for other apps, such as ChatGPT, Perplexity and Cursor, start at
   link each thread."
 - "Which Google and LinkedIn ads is hubspot.com running?"
 - "Get the transcript of this TikTok and list every claim it makes: <URL>"
+- "Map the docs on <URL> and scrape the top 5 pricing and API pages as Markdown."
 
 ## Skills
 
@@ -107,6 +109,7 @@ Steps for other apps, such as ChatGPT, Perplexity and Cursor, start at
 | `adlicio-ad-angles` | Writes ad angles, hooks and scripts in which every line traces back to a customer quote, and logs tests into the Launch Ledger |
 | `adlicio-competitor-ads` | Reads competitors' Meta, Google, LinkedIn, TikTok, Amazon, and Reddit ads, paid search keywords, video ad scripts, landing pages, domain teardowns, and claim checks |
 | `adlicio-seo-keywords` | Researches keyword ideas, monthly search volume, keyword difficulty, organic domain rankings, paid search keywords, live SERPs, and backlinks |
+| `adlicio-web-scraper` | Reads any public web page, docs site, or PDF as clean Markdown, maps up to 500 site URLs, and crawls up to 100 pages with `scrape_web` |
 | `adlicio-advertorial` | Plans a Meta advertorial funnel: static image ads and the article they link to, built from customer quotes and the advertorials competitors run |
 | `adlicio-forum-answers` | Finds forum threads that rank on Google for your questions and drafts honest answers that disclose your product |
 | `adlicio-video-plan` | For creators: what to film next, from what the audience asks on YouTube and Reddit, for one video or a week |
@@ -121,6 +124,8 @@ profile from the creator's channel and shows it, so the creator can keep it.
 
 The server exposes Adlicio's full MCP tool catalog. Claude shows the current list when you connect.
 
+- **Web scraping and crawling:** `scrape_web` (scrape 1 to 10 public pages or
+  PDFs to Markdown, map up to 500 site URLs, or crawl up to 100 pages)
 - **Comments and reviews:** `scrape_url`, `research_topic`, `search_reddit`,
   `search_youtube`, `search_blind`, `search_hackernews`, `find_forum_threads`,
   `start_deep_scrape`, `get_deep_scrape`, `scrape_facebook_group`,
@@ -193,7 +198,7 @@ use research credits.
 
 | Plan | Price | Research credits a month | What it opens |
 | --- | --- | --- | --- |
-| Starter | $49 a month | 250 | The 35+ comment and review sources, the finder tools and YouTube search |
+| Starter | $49 a month | 250 | The 35+ comment and review sources, general web scraping/mapping/crawling (`scrape_web`), the finder tools and YouTube search |
 | Growth | $99 a month | 600 | Adds the ad tools, hooks, creators, video transcripts beyond YouTube, landing page reads, SEO tools and travel prices |
 | Scale | $199 a month | 1,200, with 3 seats | Adds the top advertisers in a niche and TV ads |
 
@@ -208,8 +213,11 @@ the credits left. Some examples:
   `search_hackernews`, and `scrape_url` on YouTube, the App Store, Google Play,
   Steam and Hacker News
 - **1 credit:** `scrape_url` on Reddit, Trustpilot, G2, Instagram, TikTok,
-  Facebook, LinkedIn or X; each delivered `search_reddit` search; each
-  `find_competitor_ads` search; each delivered video transcript
+  Facebook, LinkedIn or X; `scrape_web` per 10 scraped/crawled pages or per
+  site map (crawls hold upfront for `max_pages` and refund unused blocks;
+  same-day `scrape`/`map` repeats and `crawl_status` polling cost 0 credits);
+  each delivered `search_reddit` search; each `find_competitor_ads` search;
+  each delivered video transcript
 - **`research_topic`:** 1 credit per 5 Reddit threads delivered on paid plans
 - **Larger jobs:** `start_voc_report` 4 credits, `start_brand_research` 6,
   `research_competitor` 10
