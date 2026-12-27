@@ -79,6 +79,11 @@ that costs more than 1 credit, and stop once the user's question is answered.
      `scrape_url` or `research_topic` (`adlicio-customer-research`).
    - For structured ad-funnel landing page teardowns (redirects, CTA links,
      form fields, hours, and disclosures), pair with `inspect_landing_page`.
+   - For ongoing monitoring of a competitor's pricing, landing, or changelog
+     page, add it with `add_tracked_source` (`kind: "web_page"`, full
+     `https://` URL) and inspect changes immediately with `check_watched_page`
+     (0 credits to check; 1 credit only when a meaningful price, headline, or
+     copy change delivers an email or Slack alert; Starter+).
    - For live digital-product and online-niche market stats (gross revenue,
      active businesses, AOV, repeat rate, and growth across ~1,000 niches), use
      `get_whop_trends` (0 credits, Starter+).

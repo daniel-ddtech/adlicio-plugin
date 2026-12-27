@@ -74,7 +74,7 @@ For new product launches, use `adlicio-market-validation`,
 | `get_audience` | The audiences (curated source lists) the user built in Adlicio |
 | `start_deep_scrape`, `get_deep_scrape` | A larger comment pull (thousands of comments) on one YouTube video, Reddit thread, Instagram post, TikTok video, Facebook post or X post, as a background job |
 | `start_instagram_followers`, `get_instagram_followers` | Background follower export for a public Instagram account |
-| `add_tracked_source`, `update_tracked_source`, `remove_tracked_source`, `list_tracked_sources` | Sources Adlicio checks on a schedule (add, pause/reschedule, remove, list) |
+| `add_tracked_source`, `update_tracked_source`, `remove_tracked_source`, `list_tracked_sources`, `check_watched_page` | Sources Adlicio checks on a schedule (comments, reviews, `meta_ads`, or competitor `web_page` change alerts; add, pause/reschedule, remove, list, or check a watched page immediately) |
 | `create_radar`, `update_radar`, `check_radar`, `list_radar_posts`, `set_radar_post_status` | Watch subreddits for new posts from people the user can help |
 | `upsert_hypothesis`, `log_creative_test`, `get_launch_ledger` | Track falsifiable launch hypotheses, counterevidence links, creative test metrics, verdicts and learning notes per brand |
 | `list_history`, `search_history`, `get_history_item` | Read past work without rescraping |

@@ -8,7 +8,7 @@ source links into compliant ad angles and creative briefs.
 
 The same connection also:
 
-- reads public web pages, documentation sites, and PDFs as clean Markdown, maps up to 500 site URLs, and crawls up to 100 pages
+- reads public web pages, documentation sites, and PDFs as clean Markdown, maps up to 500 site URLs, crawls up to 100 pages, and monitors watched competitor pages for price, headline, or copy changes with email and Slack alerts
 - inspects public ads across Meta Ad Library, Google Ads Transparency Center,
   LinkedIn Ad Library, TikTok Ads, Amazon Sponsored Products, and Reddit Ads
 - researches Apple App Store and Google Play niches, keywords, and rivals
@@ -46,7 +46,7 @@ workflows.
 | `adlicio-ad-angles` | Writes ad angles, opening lines, and scripts where every line traces back to a customer quote, ranked with kill conditions and compliance handoff |
 | `adlicio-competitor-ads` | Reviews competitors' Meta, Google, LinkedIn, TikTok, Amazon, and Reddit ads, paid search keywords, video ad scripts, landing pages, full domain teardowns, and claim checks against real reviews |
 | `adlicio-seo-keywords` | Researches keyword ideas, monthly search volume, keyword difficulty, organic domain rankings, paid search keywords, live SERPs, and backlinks |
-| `adlicio-web-scraper` | Reads public web pages, documentation sites, or PDFs as clean Markdown (with geo targeting and screenshots), searches and scrapes top results, extracts structured JSON, maps up to 500 site URLs, and crawls up to 100 pages with `scrape_web` |
+| `adlicio-web-scraper` | Reads public web pages, documentation sites, or PDFs as clean Markdown (with geo targeting and screenshots), searches and scrapes top results, extracts structured JSON, maps up to 500 site URLs, crawls up to 100 pages with `scrape_web`, and watches competitor pages for price or copy changes with `add_tracked_source` (`web_page`) and `check_watched_page` |
 | `adlicio-advertorial` | Plans a Meta advertorial funnel: static image ads and the linked article, grounded in customer quotes and competitor examples |
 | `adlicio-forum-answers` | Finds forum threads ranking on Google for your questions and drafts transparent answers |
 | `adlicio-video-plan` | For creators: what to film next, based on audience questions on YouTube and Reddit |
@@ -59,7 +59,7 @@ profile from the creator's channel so you can review and keep it.
 
 ## Tools
 
-The hosted MCP server provides 72 tools; Claude displays the current catalog
+The hosted MCP server provides 73 tools; Claude displays the current catalog
 when connected:
 
 - **Web reading, search, extraction, mapping, crawling, and market trends:**
@@ -92,9 +92,11 @@ when connected:
   `start_brand_research`, `get_brand_research`, `start_voc_report`,
   `get_voc_report`, `get_audience`, `save_script`, `save_evidence`,
   `upsert_hypothesis`, `log_creative_test`, `get_launch_ledger`
-- **Listening and Radar:** `add_tracked_source`, `update_tracked_source`,
-  `remove_tracked_source`, `list_tracked_sources`, `create_radar`,
-  `update_radar`, `check_radar`, `list_radar_posts`, `set_radar_post_status`
+- **Listening and Radar:** `add_tracked_source` (comments, reviews, competitor
+  Meta ads via `meta_ads`, or competitor web pages via `web_page`),
+  `update_tracked_source`, `remove_tracked_source`, `list_tracked_sources`,
+  `check_watched_page`, `create_radar`, `update_radar`, `check_radar`,
+  `list_radar_posts`, `set_radar_post_status`
 - **History and account:** `list_history`, `get_history_item`,
   `search_history`, `whoami`
 
@@ -121,7 +123,7 @@ research credits.
 
 | Plan | Price | Research credits per month | Highlights |
 | --- | --- | --- | --- |
-| Starter | $49/mo | 250 | 35+ customer feedback sources, web scraping/search/extraction/crawling (`scrape_web`), Whop Trends (`get_whop_trends`, 0 credits), finder tools, and YouTube search |
+| Starter | $49/mo | 250 | 35+ customer feedback sources, web scraping/search/extraction/crawling (`scrape_web`), watched page change monitoring (`check_watched_page`, 0 credits to check; 1 credit only when an alert is delivered), Whop Trends (`get_whop_trends`, 0 credits), finder tools, and YouTube search |
 | Growth | $99/mo | 600 | Adds ad libraries, top-performing intros, creators, multi-platform video transcripts, landing page reads, SEO tools, and travel prices |
 | Scale | $199/mo | 1,200 (3 seats) | Adds top niche advertisers and TV ads |
 
