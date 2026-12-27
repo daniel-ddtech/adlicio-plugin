@@ -56,7 +56,9 @@ existing options), and one commercial signal (who pays to acquire buyers today):
   and rival overlap; `scrape_url` (with `min_score: 0`) on Apple App Store and
   Google Play low-star reviews; `find_competitor_ads` and `find_tiktok_ads` for
   paid acquisition creatives.
-- **Digital products, courses, agencies, and local services:** `research_topic`,
+- **Digital products, courses, agencies, and local services:** `get_whop_trends`
+  (0 credits) for live revenue, AOV, repeat rate, business counts, and growth
+  across ~1,000 online niches and 7 business models; `research_topic`,
   `find_forum_threads`, and `search_youtube` (followed by `scrape_url` on top
   videos for viewer comments) for buyer objections; `scrape_url` on Trustpilot,
   Better Business Bureau, Angi, Nextdoor, Google Maps, or Yelp reviews;

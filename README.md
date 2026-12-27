@@ -46,7 +46,7 @@ workflows.
 | `adlicio-ad-angles` | Writes ad angles, opening lines, and scripts where every line traces back to a customer quote, ranked with kill conditions and compliance handoff |
 | `adlicio-competitor-ads` | Reviews competitors' Meta, Google, LinkedIn, TikTok, Amazon, and Reddit ads, paid search keywords, video ad scripts, landing pages, full domain teardowns, and claim checks against real reviews |
 | `adlicio-seo-keywords` | Researches keyword ideas, monthly search volume, keyword difficulty, organic domain rankings, paid search keywords, live SERPs, and backlinks |
-| `adlicio-web-scraper` | Reads any public web page, documentation site, or PDF as clean Markdown, maps up to 500 site URLs, and crawls up to 100 pages with `scrape_web` |
+| `adlicio-web-scraper` | Reads public web pages, documentation sites, or PDFs as clean Markdown (with geo targeting and screenshots), searches and scrapes top results, extracts structured JSON, maps up to 500 site URLs, and crawls up to 100 pages with `scrape_web` |
 | `adlicio-advertorial` | Plans a Meta advertorial funnel: static image ads and the linked article, grounded in customer quotes and competitor examples |
 | `adlicio-forum-answers` | Finds forum threads ranking on Google for your questions and drafts transparent answers |
 | `adlicio-video-plan` | For creators: what to film next, based on audience questions on YouTube and Reddit |
@@ -59,11 +59,15 @@ profile from the creator's channel so you can review and keep it.
 
 ## Tools
 
-The hosted MCP server provides 71 tools; Claude displays the current catalog
+The hosted MCP server provides 72 tools; Claude displays the current catalog
 when connected:
 
-- **Web reading, mapping, and crawling:** `scrape_web` (read 1 to 10 public
-  pages or PDFs as Markdown, map up to 500 site URLs, or crawl up to 100 pages)
+- **Web reading, search, extraction, mapping, crawling, and market trends:**
+  `scrape_web` (read 1 to 10 public pages or PDFs as Markdown with geo
+  targeting and screenshots, search and scrape top pages, extract structured
+  JSON, map up to 500 site URLs, or crawl up to 100 pages), `get_whop_trends`
+  (live Whop niche revenue, active businesses, AOV, repeat rate, and growth at
+  0 credits)
 - **Customer feedback and reviews:** `scrape_url`, `research_topic`,
   `search_reddit`, `search_youtube`, `search_blind`, `search_hackernews`,
   `find_forum_threads`, `start_deep_scrape`, `get_deep_scrape`,
@@ -117,7 +121,7 @@ research credits.
 
 | Plan | Price | Research credits per month | Highlights |
 | --- | --- | --- | --- |
-| Starter | $49/mo | 250 | 35+ customer feedback sources, web reading/mapping/crawling (`scrape_web`), finder tools, and YouTube search |
+| Starter | $49/mo | 250 | 35+ customer feedback sources, web scraping/search/extraction/crawling (`scrape_web`), Whop Trends (`get_whop_trends`, 0 credits), finder tools, and YouTube search |
 | Growth | $99/mo | 600 | Adds ad libraries, top-performing intros, creators, multi-platform video transcripts, landing page reads, SEO tools, and travel prices |
 | Scale | $199/mo | 1,200 (3 seats) | Adds top niche advertisers and TV ads |
 

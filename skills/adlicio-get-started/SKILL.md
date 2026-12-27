@@ -16,12 +16,13 @@ pages and positioning.
 1. Call `whoami`. It costs 0 research credits. Tell the user their plan and
    their remaining research credits in one line.
 2. Say in two or three sentences what Adlicio can do here: read comments and
-   reviews across 35+ platforms, scrape, map, or crawl any public website, docs
-   site, or PDF as Markdown, search Reddit, YouTube, Blind and Hacker News,
-   inspect competitors' Meta, Google, LinkedIn, TikTok, Amazon and Reddit ads,
-   research App Store and Google Play niches, run competitor teardowns, claim
-   checks and SEO lookups, and track launch hypotheses and creative tests in
-   the user's Adlicio brands and Launch Ledger.
+   reviews across 35+ platforms, scrape, search, extract JSON from, screenshot,
+   map, or crawl public websites and PDFs, check live Whop Trends niche
+   revenue, AOV, repeat rate, and growth at 0 credits, search Reddit, YouTube,
+   Blind and Hacker News, inspect competitors' Meta, Google, LinkedIn, TikTok,
+   Amazon and Reddit ads, research App Store and Google Play niches, run
+   competitor teardowns, claim checks and SEO lookups, and track launch
+   hypotheses and creative tests in the user's Adlicio brands and Launch Ledger.
 3. Ask which product, competitor or market the user wants to understand. Then
    offer one first task that fits:
    - **Launching a new product end to end:** start with
@@ -50,8 +51,12 @@ pages and positioning.
      domain, or `check_claims` to test a brand's ad and page claims against its
      own reviews.
    - **Any website, docs site, or PDF:** `scrape_web` (or the
-     `adlicio-web-scraper` skill) to turn 1 to 10 URLs into Markdown, map up to
-     500 site URLs, or crawl up to 100 pages.
+     `adlicio-web-scraper` skill) to read 1 to 10 URLs as Markdown (with geo
+     targeting and screenshots), search and scrape top pages in one call,
+     extract structured JSON, map up to 500 site URLs, or crawl up to 100 pages.
+   - **Online niche revenue and growth trends:** `get_whop_trends` (0 credits)
+     for live revenue, active businesses, AOV, repeat rate, and growth across
+     ~1,000 niches and 7 business models.
    - **SEO and paid keywords:** `get_keyword_ideas` (search volume and
      difficulty), `get_ranked_keywords` (organic rankings), `get_paid_keywords`
      (paid search ad keywords), or `get_serp_results`.
