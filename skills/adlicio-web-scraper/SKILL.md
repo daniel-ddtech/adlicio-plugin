@@ -24,9 +24,9 @@ that costs more than 1 credit, and stop once the user's question is answered.
 
 | Goal | Mode | Key inputs | Cost & plan |
 | --- | --- | --- | --- |
-| Read 1 page or batch up to 10 pages (including JS-rendered sites and PDFs) as Markdown, with optional links, tables, geo routing, or screenshots | `scrape` (default) | `url` or `urls` (1 to 10; max 3 with `include_screenshot: true`), `only_main_content` (default `true`), `include_links`, `include_tables`, `render_js` (`"auto"`, `"always"`, `"never"`), `country` (ISO-2), `include_screenshot`, `screenshot_full_page`, `screenshot_device` (`"desktop"` or `"mobile"`), `max_chars` (total budget, default 25,000, max 50,000), `bypass_cache` | 1 credit per 10 pages (min 1; 0 on same-day repeat without screenshots unless `bypass_cache: true`; 0 if all fail); Starter+ |
+| Read 1 page or batch up to 10 pages (including JS-rendered sites and PDFs) as Markdown, with optional links, tables, geo routing, or screenshots | `scrape` (default) | `url` or `urls` (1 to 10; max 3 with `include_screenshot: true`), `only_main_content` (default `true`), `include_links`, `include_tables`, `render_js` (`"auto"`, `"always"`, `"never"`), `country` (ISO-2; geo screenshots support `"US"` and `"DE"` only), `include_screenshot`, `screenshot_full_page`, `screenshot_device` (`"desktop"` or `"mobile"`), `max_chars` (total budget, default 25,000, max 50,000), `bypass_cache` | 1 credit per 10 pages (min 1; 0 on same-day repeat without `country` or screenshots unless `bypass_cache: true`; geo and screenshot repeats deduplicate per 15-minute window; 0 if all fail); Starter+ |
 | Search the web and scrape top matching pages as Markdown in one call | `search` | `query`, `country` (ISO-2), `language`, `limit` (1 to 10, default 5), `only_main_content`, `include_links`, `include_tables`, `render_js`, `max_chars`, `bypass_cache` | 1 credit per search (deduplicated per 15-minute window; 0 if no pages scraped); Starter+ |
-| Extract structured JSON from 1 to 10 public URLs | `extract` | `url` or `urls` (1 to 10; max 3 with `include_screenshot: true`), `extract_prompt` and/or `extract_schema`, `country`, `render_js`, `include_screenshot`, `screenshot_full_page`, `screenshot_device`, `bypass_cache` | 1 credit per 10 pages (deduplicated per 15-minute window; 0 if all fail); Starter+ |
+| Extract structured JSON from 1 to 10 public URLs | `extract` | `url` or `urls` (1 to 10; max 3 with `include_screenshot: true`), `extract_prompt` and/or `extract_schema`, `country` (geo screenshots support `"US"` and `"DE"` only), `render_js`, `include_screenshot`, `screenshot_full_page`, `screenshot_device`, `bypass_cache` | 1 credit per 10 pages (deduplicated per 15-minute window; 0 if all fail); Starter+ |
 | Discover up to 500 public URLs on a site before reading specific pages | `map` | `url`, `limit` (1 to 500, default 100), `search`, `include`, `exclude` (path prefix or `*` glob), `include_subdomains` | 1 credit (0 on same-day repeat; 0 if no URLs found); Starter+ |
 | Crawl up to 100 pages from a starting URL | `crawl` | `url`, `max_pages` (1 to 100, default 20), `depth` (1 to 5, default 2), `include`, `exclude`, `include_subdomains`, `wait_seconds` (0 to 45, default 25), `max_chars` (per page, default 8,000, max 25,000) | 1 credit per 10 delivered pages (min 1); holds `ceil(max_pages / 10)` credits upfront and refunds unused blocks or failed crawls on completion; Starter+ |
 | Poll a running crawl or paginate additional completed pages | `crawl_status` | `crawl_id`, `page_offset` (default 0), `page_limit` (1 to 25, default 10) | 0 credits; Starter+ |
@@ -37,20 +37,25 @@ that costs more than 1 credit, and stop once the user's question is answered.
    `scrape_web` requires a Starter, Growth, or Scale plan.
 2. Check existing history first (`list_history`, `search_history`,
    `get_history_item`, 0 credits). Ordinary same-day `scrape` (without
-   screenshots) and `map` repeats also return at 0 credits; `search`,
-   `extract`, screenshots, and `bypass_cache: true` reads deduplicate within
-   each 15-minute window.
+   `country` or screenshots) and `map` repeats also return at 0 credits;
+   `country` geo scrapes, `search`, `extract`, screenshots, and
+   `bypass_cache: true` reads deduplicate within each 15-minute window.
 3. Start with the narrowest mode that answers the question:
    - **Known URL or short list (1 to 10 pages, pricing pages, changelogs, PDFs):**
      call `scrape_web` with `mode: "scrape"`. Batch related URLs in `urls` (up
      to 10 pages for 1 credit) rather than calling one URL at a time. Add
      `country` (such as `"DE"` or `"GB"`) for localized pricing or geo content,
-     or `include_screenshot: true` (up to 3 URLs) when visual layout matters.
+     or `include_screenshot: true` (up to 3 URLs; combine with `country` for
+     `"US"` or `"DE"` only) when visual layout matters.
    - **Topic query without known URLs:** call `mode: "search"` to search and
      scrape the top 1 to 10 pages in one call.
    - **Structured data across pages (pricing tables, feature lists, specs):**
      call `mode: "extract"` with `extract_prompt` and/or `extract_schema` to get
-     validated JSON per page.
+     validated JSON per page (either a shorthand field-type map or a standard
+     JSON Schema using supported constraints without `$ref`, `oneOf`/`anyOf`,
+     `pattern`, or `format`). Check `scrapedCount`, `extractedCount`,
+     `extractedOk`, `inputTruncated`, `outputTruncated`, and (for screenshots)
+     `geoMatched` in the response.
    - **Unknown site structure or large docs site:** call `mode: "map"` first
      (1 credit) with `search` or `include`/`exclude` filters (such as `/docs/*`
      or `/pricing*`) to inspect candidate URLs, then read only the pages you
