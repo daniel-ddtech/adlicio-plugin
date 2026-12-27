@@ -54,8 +54,9 @@ that costs more than 1 credit, and stop once the user's question is answered.
      validated JSON per page (either a shorthand field-type map or a standard
      JSON Schema using supported constraints without `$ref`, `oneOf`/`anyOf`,
      `pattern`, or `format`). Check `scrapedCount`, `extractedCount`,
-     `extractedOk`, `inputTruncated`, `outputTruncated`, and (for screenshots)
-     `geoMatched` in the response.
+     `extractedOk`, `inputTruncated`, `outputTruncated`, and for screenshots
+     check `pages[].screenshot.captured` first (plus `geoMatched` when
+     `country` targeting applies).
    - **Unknown site structure or large docs site:** call `mode: "map"` first
      (1 credit) with `search` or `include`/`exclude` filters (such as `/docs/*`
      or `/pricing*`) to inspect candidate URLs, then read only the pages you
