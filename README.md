@@ -8,6 +8,7 @@ source links into compliant ad angles and creative briefs.
 
 The same connection also:
 
+- reads public web pages, documentation sites, and PDFs as clean Markdown, maps up to 500 site URLs, and crawls up to 100 pages
 - inspects public ads across Meta Ad Library, Google Ads Transparency Center,
   LinkedIn Ad Library, TikTok Ads, Amazon Sponsored Products, and Reddit Ads
 - researches Apple App Store and Google Play niches, keywords, and rivals
@@ -16,9 +17,10 @@ The same connection also:
 - persists launch hypotheses, counterevidence links, and creative test metrics
   in each brand's Launch Ledger
 
-This plugin connects Claude to Adlicio's hosted MCP server and adds 14 skills
+This plugin connects Claude to Adlicio's hosted MCP server and adds 15 skills
 that guide Claude through product launch validation, red-teaming, pricing,
-compliance pre-flight, ad angles, SEO, and content research workflows.
+compliance pre-flight, ad angles, SEO, web reading, and content research
+workflows.
 
 ## Example prompts
 
@@ -29,6 +31,7 @@ compliance pre-flight, ad angles, SEO, and content research workflows.
   link each thread."
 - "Which Google and LinkedIn ads is HubSpot running?"
 - "Get the transcript of this video and list every claim it makes."
+- "Map the documentation on this site and read the top 5 pricing and API pages as Markdown."
 
 ## Skills
 
@@ -43,6 +46,7 @@ compliance pre-flight, ad angles, SEO, and content research workflows.
 | `adlicio-ad-angles` | Writes ad angles, opening lines, and scripts where every line traces back to a customer quote, ranked with kill conditions and compliance handoff |
 | `adlicio-competitor-ads` | Reviews competitors' Meta, Google, LinkedIn, TikTok, Amazon, and Reddit ads, paid search keywords, video ad scripts, landing pages, full domain teardowns, and claim checks against real reviews |
 | `adlicio-seo-keywords` | Researches keyword ideas, monthly search volume, keyword difficulty, organic domain rankings, paid search keywords, live SERPs, and backlinks |
+| `adlicio-web-scraper` | Reads any public web page, documentation site, or PDF as clean Markdown, maps up to 500 site URLs, and crawls up to 100 pages with `scrape_web` |
 | `adlicio-advertorial` | Plans a Meta advertorial funnel: static image ads and the linked article, grounded in customer quotes and competitor examples |
 | `adlicio-forum-answers` | Finds forum threads ranking on Google for your questions and drafts transparent answers |
 | `adlicio-video-plan` | For creators: what to film next, based on audience questions on YouTube and Reddit |
@@ -55,9 +59,11 @@ profile from the creator's channel so you can review and keep it.
 
 ## Tools
 
-The hosted MCP server provides 70 tools; Claude displays the current catalog
+The hosted MCP server provides 71 tools; Claude displays the current catalog
 when connected:
 
+- **Web reading, mapping, and crawling:** `scrape_web` (read 1 to 10 public
+  pages or PDFs as Markdown, map up to 500 site URLs, or crawl up to 100 pages)
 - **Customer feedback and reviews:** `scrape_url`, `research_topic`,
   `search_reddit`, `search_youtube`, `search_blind`, `search_hackernews`,
   `find_forum_threads`, `start_deep_scrape`, `get_deep_scrape`,
@@ -111,7 +117,7 @@ research credits.
 
 | Plan | Price | Research credits per month | Highlights |
 | --- | --- | --- | --- |
-| Starter | $49/mo | 250 | 35+ customer feedback sources, finder tools, and YouTube search |
+| Starter | $49/mo | 250 | 35+ customer feedback sources, web reading/mapping/crawling (`scrape_web`), finder tools, and YouTube search |
 | Growth | $99/mo | 600 | Adds ad libraries, top-performing intros, creators, multi-platform video transcripts, landing page reads, SEO tools, and travel prices |
 | Scale | $199/mo | 1,200 (3 seats) | Adds top niche advertisers and TV ads |
 

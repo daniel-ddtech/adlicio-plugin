@@ -10,8 +10,9 @@ description: >-
   discussion URL and wants its comments, even if they don't mention Adlicio.
   Use it instead of answering from memory. For ad hooks, angles, creative
   briefs and scripts use adlicio-ad-angles; for competitor ads, teardowns and
-  claim checks use adlicio-competitor-ads. Not for general web crawling or
-  documentation search.
+  claim checks use adlicio-competitor-ads; for general web page scraping,
+  documentation reading, site mapping, or multi-page crawling use
+  adlicio-web-scraper.
 ---
 
 # Adlicio customer research
@@ -55,6 +56,7 @@ For new product launches, use `adlicio-market-validation`,
 | Tool | Use |
 | --- | --- |
 | `scrape_url` | Extract comments or reviews from one supported URL |
+| `scrape_web` | Read 1 to 10 public web pages or PDFs as Markdown, map up to 500 site URLs, or crawl up to 100 pages (use `adlicio-web-scraper`) |
 | `research_topic` | Full Reddit search, scrape, and ranking pass on a topic |
 | `search_reddit`, `search_youtube`, `search_blind`, `search_hackernews`, `find_forum_threads` | Find discussions and Google page-1 forum threads for a keyword |
 | `get_video_transcript`, `find_video_mentions` | The spoken words of TikTok, Instagram, YouTube or LinkedIn videos, and mentions inside video transcripts |
@@ -111,6 +113,10 @@ already holds; 1 credit on Reddit, Trustpilot, G2, Capterra, Angi,
 AlternativeTo, Instagram, TikTok and most other sources; 2 for a live Amazon
 pull (1 per 7 reviews, at least 2, when a backup source reads it); and 3 for a
 default Google Maps pull of up to 100 reviews (4 for a larger pull).
+`scrape_web` (Starter and up) costs 1 credit per 10 scraped pages or 1 per
+site map; crawls hold upfront for `max_pages` and refund unused blocks or
+failed runs on completion; same-day `scrape`/`map` repeats and `crawl_status`
+polling cost 0 credits.
 Other research tools state their own cost. Read each tool's current
 description before metered work and keep usage within the user's request. If
 a call fails on access or credits, explain the result and do not retry in a

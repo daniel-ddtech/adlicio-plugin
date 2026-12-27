@@ -16,7 +16,8 @@ pages and positioning.
 1. Call `whoami`. It costs 0 research credits. Tell the user their plan and
    their remaining research credits in one line.
 2. Say in two or three sentences what Adlicio can do here: read comments and
-   reviews across 35+ platforms, search Reddit, YouTube, Blind and Hacker News,
+   reviews across 35+ platforms, scrape, map, or crawl any public website, docs
+   site, or PDF as Markdown, search Reddit, YouTube, Blind and Hacker News,
    inspect competitors' Meta, Google, LinkedIn, TikTok, Amazon and Reddit ads,
    research App Store and Google Play niches, run competitor teardowns, claim
    checks and SEO lookups, and track launch hypotheses and creative tests in
@@ -48,6 +49,9 @@ pages and positioning.
    - **Full competitor teardown or claim check:** `research_competitor` on a
      domain, or `check_claims` to test a brand's ad and page claims against its
      own reviews.
+   - **Any website, docs site, or PDF:** `scrape_web` (or the
+     `adlicio-web-scraper` skill) to turn 1 to 10 URLs into Markdown, map up to
+     500 site URLs, or crawl up to 100 pages.
    - **SEO and paid keywords:** `get_keyword_ideas` (search volume and
      difficulty), `get_ranked_keywords` (organic rankings), `get_paid_keywords`
      (paid search ad keywords), or `get_serp_results`.
