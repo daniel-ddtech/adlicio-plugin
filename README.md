@@ -134,7 +134,7 @@ charged result shows your remaining balance.
 
 ## Support and license
 
-- Support: available via the support link listed in this plugin's directory metadata.
+- Support: team@tryadlicio.com
 - License: MIT for this plugin package (see the LICENSE file). Use of the
   hosted Adlicio service is governed by Adlicio's terms of service and privacy
   policy listed in this plugin's metadata.
