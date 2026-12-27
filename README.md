@@ -6,7 +6,8 @@ Collect public customer feedback and reviews from Reddit, YouTube, TikTok, Insta
 
 The same connection also:
 
-- scrapes any public web page, documentation site, or PDF into clean Markdown, maps up to 500 site URLs, and crawls up to 100 pages
+- scrapes any public web page, documentation site, or PDF into clean Markdown (with geo country targeting and rendered screenshots), searches and scrapes top web pages in one call, extracts structured JSON, maps up to 500 site URLs, and crawls up to 100 pages
+- reads live Whop Trends market data (gross revenue, active/new businesses, AOV, repeat rate, median revenue, and period-over-period growth across ~1,000 niches and 7 business models at 0 credits)
 - inspects competitor ads in the Meta Ad Library, Google Ads Transparency Center, LinkedIn Ad Library, TikTok Ads, Amazon Sponsored Products, and Reddit Ads
 - pulls transcripts from YouTube, TikTok, Instagram, and LinkedIn videos
 - retrieves SEO keyword volumes, organic rankings, paid search keywords, live SERP results, domain backlinks, and App Store / Google Play intelligence
@@ -109,7 +110,7 @@ Steps for other apps, such as ChatGPT, Perplexity and Cursor, start at
 | `adlicio-ad-angles` | Writes ad angles, hooks and scripts in which every line traces back to a customer quote, and logs tests into the Launch Ledger |
 | `adlicio-competitor-ads` | Reads competitors' Meta, Google, LinkedIn, TikTok, Amazon, and Reddit ads, paid search keywords, video ad scripts, landing pages, domain teardowns, and claim checks |
 | `adlicio-seo-keywords` | Researches keyword ideas, monthly search volume, keyword difficulty, organic domain rankings, paid search keywords, live SERPs, and backlinks |
-| `adlicio-web-scraper` | Reads any public web page, docs site, or PDF as clean Markdown, maps up to 500 site URLs, and crawls up to 100 pages with `scrape_web` |
+| `adlicio-web-scraper` | Reads public web pages, docs sites, or PDFs as Markdown (with geo targeting and screenshots), searches and scrapes top results, extracts structured JSON, maps up to 500 site URLs, and crawls up to 100 pages with `scrape_web` |
 | `adlicio-advertorial` | Plans a Meta advertorial funnel: static image ads and the article they link to, built from customer quotes and the advertorials competitors run |
 | `adlicio-forum-answers` | Finds forum threads that rank on Google for your questions and drafts honest answers that disclose your product |
 | `adlicio-video-plan` | For creators: what to film next, from what the audience asks on YouTube and Reddit, for one video or a week |
@@ -124,8 +125,11 @@ profile from the creator's channel and shows it, so the creator can keep it.
 
 The server exposes Adlicio's full MCP tool catalog. Claude shows the current list when you connect.
 
-- **Web scraping and crawling:** `scrape_web` (scrape 1 to 10 public pages or
-  PDFs to Markdown, map up to 500 site URLs, or crawl up to 100 pages)
+- **Web scraping, search and market trends:** `scrape_web` (scrape 1 to 10
+  public pages or PDFs to Markdown with geo targeting and screenshots, search
+  and scrape top pages, extract structured JSON, map up to 500 site URLs, or
+  crawl up to 100 pages), `get_whop_trends` (live Whop niche revenue, business
+  counts, AOV, repeat rate, and growth at 0 credits)
 - **Comments and reviews:** `scrape_url`, `research_topic`, `search_reddit`,
   `search_youtube`, `search_blind`, `search_hackernews`, `find_forum_threads`,
   `start_deep_scrape`, `get_deep_scrape`, `scrape_facebook_group`,
@@ -209,15 +213,15 @@ paid tools.
 Each tool states its price in its description, and every charged result shows
 the credits left. Some examples:
 
-- **0 credits:** `whoami`, reading your history, `search_youtube`,
-  `search_hackernews`, and `scrape_url` on YouTube, the App Store, Google Play,
-  Steam and Hacker News
+- **0 credits:** `whoami`, reading your history, `get_whop_trends`,
+  `search_youtube`, `search_hackernews`, and `scrape_url` on YouTube, the App
+  Store, Google Play, Steam and Hacker News
 - **1 credit:** `scrape_url` on Reddit, Trustpilot, G2, Instagram, TikTok,
-  Facebook, LinkedIn or X; `scrape_web` per 10 scraped/crawled pages or per
-  site map (crawls hold upfront for `max_pages` and refund unused blocks;
-  same-day `scrape`/`map` repeats and `crawl_status` polling cost 0 credits);
-  each delivered `search_reddit` search; each `find_competitor_ads` search;
-  each delivered video transcript
+  Facebook, LinkedIn or X; `scrape_web` per 10 scraped, searched, extracted, or
+  crawled pages or per site map (crawls hold upfront for `max_pages` and refund
+  unused blocks; ordinary same-day `scrape`/`map` repeats and `crawl_status`
+  polling cost 0 credits); each delivered `search_reddit` search; each
+  `find_competitor_ads` search; each delivered video transcript
 - **`research_topic`:** 1 credit per 5 Reddit threads delivered on paid plans
 - **Larger jobs:** `start_voc_report` 4 credits, `start_brand_research` 6,
   `research_competitor` 10
